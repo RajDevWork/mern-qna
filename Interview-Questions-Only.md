@@ -6317,6 +6317,91 @@ Browser automatically validation kar dega.
 
 
 54. !important kya karta hai?
+
+    # **CSS&#x20;**`!important`**&#x20;kya karta hai?**
+
+    ## **Hinglish Explanation**
+
+    CSS mein `!important` kisi CSS declaration ki **priority ko increase** karta hai, taaki woh normal CSS declarations ko override kar sake, chahe unki specificity zyada ho.
+
+    Jab kisi property ke saath `!important` laga dete hain, toh normal declarations ke comparison mein browser us declaration ko higher priority deta hai.
+
+    ### **Example**
+
+    ```
+    <p class="text" id="title">Hello World</p>
+    ```
+
+    ```
+    p {
+    color: green !important;
+    }
+
+    #title {
+    color: blue;
+    }
+    ```
+
+    # **Hello World**
+
+    Final color: Green
+
+    Normally `#title` ID selector, `p` selector se zyada specific hai, isliye text blue hota.
+
+    Lekin `p` ke saath `!important` laga diya, toh normal ID selector ki declaration ko override karke green apply hoga.
+
+    ### **Syntax**
+
+    ```
+    selector {
+    property: value !important;
+    }
+    ```
+
+    Example:
+
+    ```
+    .heading {
+    color: red !important;
+    }
+    ```
+
+    ### **Kya&#x20;**`!important`**&#x20;hamesha jeetega?**
+
+    Nahi. Agar dono declarations `!important` hain, toh phir cascade priority, specificity aur source order decide karte hain ki kaunsa rule apply hoga. CSS cascade mein origins aur layers bhi matter karte hain.
+
+    ### `!important`**&#x20;kab use karna chahiye?**
+
+    - Kabhi-kabhi third-party CSS override karne mein.
+    - Legacy code mein unavoidable conflicts resolve karne mein.
+    - Rare cases mein utility overrides.
+
+    Normal project development mein excessive `!important` avoid karna chahiye, kyunki future mein CSS override aur maintain karna difficult ho jata hai.
+
+    ## **🎯 English Interview Answer**
+
+    > "`!important` is used to give a CSS declaration higher priority over normal declarations. It can override normal styles even if they have higher specificity. However, if multiple important declarations conflict, the cascade rules still determine the final style. We should avoid using it excessively because it makes CSS difficult to maintain."
+
+    ### **Interview Follow-up**
+
+    **Q1. Kya&#x20;**`!important`**&#x20;normal ID selector ko override kar sakta hai?**
+
+    Yes. An `!important` declaration can override a normal ID selector declaration.
+
+    **Q2. Agar dono rules mein&#x20;**`!important`**&#x20;ho toh?**
+
+    Then specificity, cascade origin, layers, and source order determine which declaration wins.
+
+    **Q3. Kya&#x20;**`!important`**&#x20;use karna good practice hai?**
+
+    Generally no. We should fix specificity or stylesheet structure instead of relying on excessive `!important`.
+
+    ### **⭐ One-line memory trick**
+
+    `!important`**&#x20;= Normal CSS rules se declaration ko extra priority dena, but conflicting important rules still follow the cascade.**
+
+
+
 55. Cascade kya hai?
 56. Class vs ID selector?
 57. Attribute selector?
