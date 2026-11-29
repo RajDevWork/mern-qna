@@ -6504,6 +6504,112 @@ Browser automatically validation kar dega.
 
 
 56. Class vs ID selector?
+
+    # **CSS Class vs ID Selector kya hai?**
+
+    ## **Hinglish Explanation**
+
+    CSS mein **Class aur ID selectors HTML elements ko select karke un par styling apply karne ke liye use hote hain.** Dono ka main difference unki reusability aur uniqueness hai.
+
+    ### **1. Class Selector (**`.`**)**
+
+    Class selector ko multiple HTML elements par reuse kar sakte hain. CSS mein class ko dot `.` se select karte hain.
+
+    ```
+    <p class="text">Hello</p>
+    <h2 class="text">Welcome</h2>
+    <div class="text">How are you?</div>
+    ```
+
+    ```
+    .text {
+    color: blue;
+    }
+    ```
+
+    Teeno elements blue ho jayenge, kyunki same class multiple elements ko di gayi hai.
+
+    ### **2. ID Selector (**`#`**)**
+
+    ID selector generally ek unique element ko identify karne ke liye use kiya jata hai. CSS mein ID ko `#` se select karte hain.
+
+    ```
+    <h1 id="main-title">Welcome</h1>
+    ```
+
+    ```
+    #main-title {
+    color: red;
+    font-size: 32px;
+    }
+    ```
+
+    ID ko ek page mein unique rakhna chahiye. Duplicate IDs avoid karte hain.
+
+    ## **Visual difference**
+
+    Class — Reusable
+
+    .card
+
+    .card
+
+    .card
+
+    Same class on multiple elements
+
+    ID — Unique identifier
+
+    \#main-header
+
+    Normally assigned to one element
+
+    ## **Difference Table**
+
+    | Feature         | Class Selector              | ID Selector                   |
+    | --------------- | --------------------------- | ----------------------------- |
+    | Symbol          | `.`                         | `#`                           |
+    | HTML attribute  | `class`                     | `id`                          |
+    | Reusability     | Multiple elements           | Should be unique per page     |
+    | CSS specificity | Lower                       | Higher                        |
+    | Multiple values | Yes, multiple classes       | One ID value per element      |
+    | Common use      | Styling reusable components | Unique element identification |
+
+    ### **Multiple classes kaise use karte hain?**
+
+    ```
+    <button class="btn primary large">Submit</button>
+    ```
+
+    Ek element par multiple classes use kar sakte hain, jo modular CSS styling mein useful hota hai.
+
+    ## **🎯 English Interview Answer**
+
+    > "Class and ID selectors are used to target HTML elements for styling. A class can be reused on multiple elements, whereas an ID should be unique within a page. In CSS, we use a dot for class selectors and a hash for ID selectors. ID selectors also have higher specificity than class selectors."
+
+    ### **Interview Follow-up**
+
+    **Q1. Can multiple elements have the same class?**
+
+    Yes, classes are reusable and can be applied to multiple HTML elements.
+
+    **Q2. Can we use multiple classes on one element?**
+
+    Yes, we can apply multiple classes to an element by separating them with spaces.
+
+    **Q3. Can we use the same ID on multiple elements?**
+
+    Technically browsers allow it, but it's invalid practice to duplicate IDs. IDs should be unique on a page.
+
+    **Q4. Which has higher CSS specificity, Class or ID?**
+
+    ID selector has higher specificity than a class selector.
+
+    ### **⭐ One-line memory trick**
+
+    **Class = Reusable styling; ID = unique identity.**
+
+
 57. Attribute selector?
 58. Pseudo-classes? (`:hover`)
 59. Pseudo-elements? (`::before`)
