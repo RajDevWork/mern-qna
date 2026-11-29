@@ -6088,6 +6088,99 @@ Browser automatically validation kar dega.
     **HTML builds the structure, CSS makes it beautiful.**
 
 52. CSS types?
+
+    # **CSS ke Types kaun-kaun se hain?**
+
+    CSS apply karne ke **3 types** hote hain: Inline CSS, Internal CSS aur External CSS.
+
+    ## **1. Inline CSS**
+
+    Inline CSS directly HTML element ke `style` attribute ke andar likhi jaati hai.
+
+    ```
+    <h1 style="color: red; font-size: 30px;">
+    Hello World
+    </h1>
+    ```
+
+    - Sirf specific element par style apply karne ke liye.
+    - Quick testing ke liye useful hai.
+    - Reusability aur maintainability kam hoti hai.
+
+    ## **2. Internal CSS**
+
+    Internal CSS HTML file ke `head` section mein `<style>` tag ke andar likhi jaati hai.
+
+    ```
+    <head>
+    <style>
+        h1 {
+        color: blue;
+        font-size: 30px;
+        }
+    </style>
+    </head>
+    ```
+
+    - Ek single page ko style karne ke liye useful.
+    - Same page ke multiple elements ko style kar sakte hain.
+    - Multiple pages ke beech easily reuse nahi kar sakte.
+
+    ## **3. External CSS**
+
+    External CSS ek separate `.css` file mein likhi jaati hai aur HTML ke saath `<link>` tag se connect karte hain.
+
+    [Modern flat design of CSS file icon for web](https://images.openai.com/static-rsc-4/dDR7PAZ2g2Vl1PllBfJkcI7lJwsgTVEK__lhDGZinMz0219QQc5Qu0Ity1FOimun3FzhX72G5izblMltuWyGz8dIPM0HU35YhoILKYNHxhrNvx2tePrf2_awVBm_pRUI7itIvOY62djIPRXEm7-a2MIRlsA_WMyKJhNMs731d0qYnXIKSERuIt29sEl4thGm?purpose=inline)
+
+    **style.css**
+
+    ```
+    h1 {
+    color: green;
+    font-size: 30px;
+    }
+    ```
+
+    [HTML icon, simple vector illustration](https://images.openai.com/static-rsc-4/_xxPPS7WPCXqkcp_FNnEAOjsIE8kjbCbkK3l4xOYzeLmxbG6xx5-y2gZY9bPZ4XbW7X0_koV9clpm0I1gw7QvU5LSHwNY40qr3JIOnr3LLG5YERV-JfeMeAKs3i4VxdFISrj46fZp0s1wQQHXB9sKPslT8jEKoeuvKkCz3jZJG_yPEqZcLGzmS0Xr4vhkiQl?purpose=inline)
+
+    **index.html**
+
+    ```
+    <link rel="stylesheet" href="style.css">
+    ```
+
+    - Multiple pages mein same stylesheet reuse kar sakte hain.
+    - Maintain karna easy hota hai.
+    - Production projects mein generally preferred approach hai.
+
+    ## **Quick comparison**
+
+    | Type     | CSS kahan likhte hain?            | Use case                  |
+    | -------- | --------------------------------- | ------------------------- |
+    | Inline   | Element ke `style` attribute mein | Specific element          |
+    | Internal | HTML ke `<style>` tag mein        | Single page               |
+    | External | Separate `.css` file mein         | Multiple pages / projects |
+
+    ## **🎯 English Interview Answer**
+
+    > "There are three ways to apply CSS: Inline, Internal, and External CSS. Inline CSS is written directly inside an HTML element using the style attribute. Internal CSS is written inside a style tag in the HTML head section. External CSS is written in a separate CSS file and linked using the link tag. External CSS is preferred because it improves reusability and maintainability."
+
+    ### **Interview follow-up**
+
+    **Q1. Which CSS type is preferred in real projects?**
+
+    External CSS is generally preferred because it separates styling from HTML and makes the code reusable and easier to maintain.
+
+    **Q2. Which CSS has higher priority?**
+
+    Inline CSS generally takes precedence over normal internal or external declarations when they target the same element and property, but the actual cascade also depends on origin, importance, specificity, and source order.
+
+    ### **⭐ One-line memory trick**
+
+    **Inline = Element, Internal = Page, External = Whole project.**
+
+
+
 53. Specificity kya hai?
 54. !important kya karta hai?
 55. Cascade kya hai?
