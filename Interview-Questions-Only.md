@@ -6403,6 +6403,106 @@ Browser automatically validation kar dega.
 
 
 55. Cascade kya hai?
+
+    # **CSS Cascade kya hai?**
+
+    ## **Hinglish Explanation**
+
+    **Cascade CSS ka mechanism hai jo decide karta hai ki jab ek hi element par multiple CSS rules apply ho rahe hote hain, toh final style kaunsa hoga.**
+
+    Browser sab applicable CSS rules ko evaluate karta hai aur priority ke according final style select karta hai.
+
+    Cascade mein browser mainly ye factors consider karta hai:
+
+    1. **Origin & Importance** – CSS rule kahan se aaya hai aur `!important` laga hai ya nahi.
+    2. **Cascade Layers** – Agar CSS layers (`@layer`) use ki gayi hain, toh unki priority.
+    3. **Specificity** – Selector kitna specific hai, jaise ID vs class vs element.
+    4. **Source Order** – Agar priority aur specificity equal hain, toh generally later rule win karta hai.
+
+    ### **Example 1 — Source Order**
+
+    ```
+    p {
+    color: red;
+    }
+
+    p {
+    color: blue;
+    }
+    ```
+
+    # **Hello World**
+
+    Final color: Blue
+
+    Dono selectors same hain, specificity same hai. Isliye baad mein likha gaya `blue` rule apply hoga.
+
+    ### **Example 2 — Specificity wins over source order**
+
+    ```
+    p {
+    color: red;
+    }
+
+    .text {
+    color: blue;
+    }
+    ```
+
+    ```
+    <p class="text">Hello World</p>
+    ```
+
+    # **Hello World**
+
+    Final color: Blue
+
+    Yahan `.text` class selector, `p` element selector se zyada specific hai. Isliye blue apply hoga, even if class rule baad mein likha ho.
+
+    ### **Cascade vs Specificity**
+
+    | Cascade                                                                  | Specificity                                           |
+    | ------------------------------------------------------------------------ | ----------------------------------------------------- |
+    | Overall mechanism jo final CSS decide karta hai                          | Selectors ki relative priority calculate karta hai    |
+    | Importance, origin, layers, specificity, source order consider karta hai | ID, class, element selector weights compare karta hai |
+    | Decides final applied style                                              | Cascade ke decision-making process ka ek part hai     |
+
+    ## **CSS decision flow**
+
+    Applicable CSS Rules
+
+    Origin, Importance & Layers
+
+    Specificity
+
+    Source Order (if tie)
+
+    **Final Computed Style**
+
+    ## **🎯 English Interview Answer**
+
+    > "The CSS cascade is the mechanism that determines which styles are applied when multiple CSS rules target the same element. It considers factors like origin, importance, cascade layers, specificity, and source order. If two rules have the same priority and specificity, the later rule generally wins."
+
+    ### **Interview Follow-up**
+
+    **Q1. Cascade aur specificity mein kya difference hai?**
+
+    Cascade is the overall process of selecting the final style. Specificity is one of the factors used by the cascade to decide which rule wins.
+
+    **Q2. Kya always last CSS rule apply hota hai?**
+
+    No. The last rule applies only when the competing declarations are otherwise equal in cascade priority and specificity.
+
+    **Q3.&#x20;**`!important`**&#x20;cascade mein kya role play karta hai?**
+
+    It changes the importance level of a declaration and can make it take priority over normal declarations.
+
+    ### **⭐ One-line memory trick**
+
+    **Cascade decides the final style; specificity helps decide which selector wins.**
+
+
+
 56. Class vs ID selector?
 57. Attribute selector?
 58. Pseudo-classes? (`:hover`)
