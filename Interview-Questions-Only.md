@@ -6182,6 +6182,140 @@ Browser automatically validation kar dega.
 
 
 53. Specificity kya hai?
+
+    # **CSS Specificity kya hai?**
+
+    ## **Hinglish Explanation**
+
+    **CSS Specificity ek rule hai jo decide karta hai ki jab same HTML element par multiple CSS rules apply hote hain, toh kaunsa CSS rule final style apply karega.**
+
+    Browser selectors ki priority calculate karta hai. Jis selector ki specificity zyada hoti hai, generally uska style apply hota hai.
+
+    ### **Specificity priority**
+
+    **Priority**\
+    **Selector**
+
+    Highest
+
+    Inline styles
+
+    2
+
+    ID selector `#id`
+
+    3
+
+    Class, attribute, pseudo-class
+
+    4
+
+    Element, pseudo-element
+
+    Lowest
+
+    Universal selector `*`
+
+    ### **Specificity score**
+
+    Specificity ko generally 4-part score ke form mein samajh sakte hain:
+
+    `Inline – ID – Class – Element`
+
+    | Selector       | Specificity            |
+    | -------------- | ---------------------- |
+    | `p`            | `0-0-0-1`              |
+    | `.text`        | `0-0-1-0`              |
+    | `#title`       | `0-1-0-0`              |
+    | `div.text`     | `0-0-1-1`              |
+    | `#app .text p` | `0-1-1-1`              |
+    | Inline style   | `1-0-0-0` (conceptual) |
+
+    ### **Example 1 — Element vs Class**
+
+    ```
+    <p class="text">Hello World</p>
+    ```
+
+    ```
+    p {
+    color: blue;
+    }
+
+    .text {
+    color: red;
+    }
+    ```
+
+    # **Hello World**
+
+    Final color: Red
+
+    `.text` ki specificity `p` se higher hai, isliye text red hoga.
+
+    ### **Example 2 — Class vs ID**
+
+    ```
+    <p id="title" class="text">Hello World</p>
+    ```
+
+    ```
+    .text {
+    color: red;
+    }
+
+    #title {
+    color: blue;
+    }
+    ```
+
+    # **Hello World**
+
+    Final color: Blue
+
+    ID selector ki specificity class selector se higher hai, isliye blue apply hoga.
+
+    ### **Example 3 — Same specificity**
+
+    ```
+    .text {
+    color: red;
+    }
+
+    .text {
+    color: green;
+    }
+    ```
+
+    # **Hello World**
+
+    Final color: Green
+
+    Dono selectors ki specificity same hai, isliye cascade mein baad wala rule apply hoga.
+
+    ## **🎯 English Interview Answer**
+
+    > "CSS specificity is a mechanism used by the browser to decide which CSS rule should be applied when multiple rules target the same element. ID selectors have higher specificity than class selectors, and class selectors have higher specificity than element selectors. If specificity is equal, the later rule generally wins, depending on the cascade."
+
+    ### **Interview Follow-up**
+
+    **Q1. Which has higher specificity, ID or class?**
+
+    ID selector has higher specificity than class selector.
+
+    **Q2. If two selectors have the same specificity, which one wins?**
+
+    Generally, the rule that appears later in the stylesheet wins, assuming the cascade conditions are otherwise equal.
+
+    **Q3. Does&#x20;**`!important`**&#x20;affect specificity?**
+
+    `!important` changes declaration priority in the cascade; it is not simply added to the specificity score. It can override normal declarations, so it should be used carefully.
+
+    ### **⭐ One-line memory trick**
+
+    **Inline > ID > Class > Element — higher specificity wins; if tied, later rule generally wins.**
+
+
 54. !important kya karta hai?
 55. Cascade kya hai?
 56. Class vs ID selector?
