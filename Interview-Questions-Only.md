@@ -6739,6 +6739,143 @@ Browser automatically validation kar dega.
 
 
 58. Pseudo-classes? (`:hover`)
+
+    ## **Hinglish Explanation**
+
+    **Pseudo-class CSS mein kisi element ki particular state ya condition ke basis par usko style karne ke liye use hoti hai.**
+
+    Hum pseudo-classes ka use tab karte hain jab user kisi element ke saath interact kare, jaise mouse hover karna, button click/focus karna, ya jab element kisi specific position par ho.
+
+    Pseudo-class ko single colon `:` se likhte hain.
+
+    ### **1.&#x20;**`:hover`
+
+    Jab user mouse pointer kisi element ke upar le jata hai, tab style apply hoti hai.
+
+    ```
+    <button class="btn">Submit</button>
+    ```
+
+    ```
+    .btn {
+    background-color: blue;
+    color: white;
+    }
+
+    .btn:hover {
+    background-color: darkblue;
+    cursor: pointer;
+    }
+    ```
+
+    #### **Hover demo**
+
+    SubmitHover over the button to see :hover effect
+
+    ### **2.&#x20;**`:focus`
+
+    Jab input ya element keyboard se select/focus hota hai.
+
+    ```
+    input:focus {
+    border: 2px solid blue;
+    outline: none;
+    }
+    ```
+
+    ### **3.&#x20;**`:active`
+
+    Jab element press/click kiya ja raha ho.
+
+    ```
+    button:active {
+    transform: scale(0.97);
+    }
+    ```
+
+    ### **4.&#x20;**`:first-child`
+
+    Parent ke andar first child ko select karta hai.
+
+    ```
+    li:first-child {
+    color: red;
+    }
+    ```
+
+    ### **5.&#x20;**`:last-child`
+
+    Parent ke andar last child ko select karta hai.
+
+    ```
+    li:last-child {
+    color: green;
+    }
+    ```
+
+    ### **6.&#x20;**`:nth-child()`
+
+    Position ke basis par child select karta hai.
+
+    ```
+    li:nth-child(2) {
+    color: blue;
+    }
+
+    li:nth-child(even) {
+    background-color: lightgray;
+    }
+    ```
+
+    ### **7.&#x20;**`:checked`
+
+    Checked checkbox ya radio input ko select karta hai.
+
+    ```
+    input:checked {
+    accent-color: green;
+    }
+    ```
+
+    ## **Common Pseudo-classes**
+
+    | Pseudo-class   | Use                                     |
+    | -------------- | --------------------------------------- |
+    | `:hover`       | Mouse hover                             |
+    | `:focus`       | Element focused                         |
+    | `:active`      | Element being activated                 |
+    | `:visited`     | Visited link                            |
+    | `:first-child` | First child                             |
+    | `:last-child`  | Last child                              |
+    | `:nth-child()` | Position-based child                    |
+    | `:checked`     | Checked input                           |
+    | `:disabled`    | Disabled element                        |
+    | `:not()`       | Matching condition ko exclude karta hai |
+
+    ## **🎯 English Interview Answer**
+
+    > "Pseudo-classes are used to style HTML elements based on their state or condition. For example, `:hover` applies styles when the mouse is over an element, `:focus` applies when an element receives focus, and `:active` applies while an element is being activated. They help create interactive and dynamic user interfaces without JavaScript."
+
+    ### **Interview Follow-up**
+
+    **Q1. Pseudo-class aur normal class mein kya difference hai?**
+
+    A normal class is explicitly added to an element in HTML, while a pseudo-class targets an element based on its state or condition.
+
+    **Q2.&#x20;**`:hover`**&#x20;aur&#x20;**`:active`**&#x20;mein kya difference hai?**
+
+    `:hover` applies when the pointer is over an element, whereas `:active` applies while the element is being activated, such as during a mouse press.
+
+    **Q3. Kya&#x20;**`:hover`**&#x20;mobile devices par kaam karta hai?**
+
+    Touch devices don't have a traditional hover state, so we should not depend only on `:hover` for essential functionality.
+
+    ### **⭐ One-line memory trick**
+
+    **Pseudo-class (**`:`**) = Element ki state ya condition ke according styling.**
+
+
+
 59. Pseudo-elements? (`::before`)
 60. Combinators kya hain?
 61. Box model kya hai?
