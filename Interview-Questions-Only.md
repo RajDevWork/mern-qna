@@ -6611,6 +6611,133 @@ Browser automatically validation kar dega.
 
 
 57. Attribute selector?
+
+
+    ## **Hinglish Explanation**
+
+    **Attribute selector CSS mein kisi HTML element ko uske attribute ya attribute ki value ke basis par select karne ke liye use hota hai.**
+
+    Iska use tab hota hai jab hume particular `type`, `href`, `target`, `name`, `disabled` ya kisi custom attribute ke basis par elements ko style karna ho, bina extra class ya ID add kiye.
+
+    ### **1. Attribute exists selector&#x20;**`[attribute]`
+
+    Kisi element ko select karta hai jisme particular attribute present ho.
+
+    ```
+    <input type="text" required>
+    <input type="text">
+    ```
+
+    ```
+    input[required] {
+    border: 2px solid red;
+    }
+    ```
+
+    Sirf `required` attribute wale input par red border lagega.
+
+    ### **2. Exact value selector&#x20;**`[attribute="value"]`
+
+    Attribute ki exact value match karta hai.
+
+    ```
+    <input type="text">
+    <input type="email">
+    <input type="password">
+    ```
+
+    ```
+    input[type="email"] {
+    background-color: lightyellow;
+    }
+    ```
+
+    Sirf email input select hoga.
+
+    ### **3. Starts with selector&#x20;**`[attribute^="value"]`
+
+    Attribute ki value particular text se start honi chahiye.
+
+    ```
+    <a href="https://google.com">Google</a>
+    <a href="https://github.com">GitHub</a>
+    ```
+
+    ```
+    a[href^="https"] {
+    color: green;
+    }
+    ```
+
+    ### **4. Ends with selector&#x20;**`[attribute$="value"]`
+
+    Attribute ki value particular text ke saath end honi chahiye.
+
+    ```
+    <a href="file.pdf">Download PDF</a>
+    <a href="image.png">Download Image</a>
+    ```
+
+    ```
+    a[href$=".pdf"] {
+    color: red;
+    }
+    ```
+
+    ### **5. Contains selector&#x20;**`[attribute*="value"]`
+
+    Attribute ki value ke andar particular text anywhere present hona chahiye.
+
+    ```
+    <a href="https://google.com">Google</a>
+    <a href="https://github.com">GitHub</a>
+    ```
+
+    ```
+    a[href*="google"] {
+    color: orange;
+    }
+    ```
+
+    ## **Quick Revision**
+
+    | Selector          | Meaning               | Example            |
+    | ----------------- | --------------------- | ------------------ |
+    | `[attr]`          | Attribute present hai | `[required]`       |
+    | `[attr="value"]`  | Exact value           | `[type="email"]`   |
+    | `[attr^="value"]` | Starts with           | `[href^="https"]`  |
+    | `[attr$="value"]` | Ends with             | `[href$=".pdf"]`   |
+    | `[attr*="value"]` | Contains              | `[href*="google"]` |
+
+    **Real-world use**
+
+    Attribute selectors se form inputs ko unke type ke according style kar sakte hain, PDF links identify kar sakte hain, external links target kar sakte hain, aur `disabled`, `required` jaise attributes ke basis par UI style kar sakte hain.
+
+    ## **🎯 English Interview Answer**
+
+    > "Attribute selectors in CSS are used to select HTML elements based on the presence of an attribute or its value. For example, we can select all email inputs using `input[type='email']` or all elements having a required attribute using `[required]`. They are useful for styling elements without adding extra classes or IDs."
+
+    ### **Interview Follow-up**
+
+    **Q1.&#x20;**`[type="text"]`**&#x20;aur&#x20;**`[type]`**&#x20;mein kya difference hai?**
+
+    `[type]` selects elements having a type attribute, whereas `[type="text"]` selects only elements whose type value is exactly text.
+
+    **Q2.&#x20;**`^=`**,&#x20;**`$=`**, aur&#x20;**`*=`**&#x20;kya karte hain?**
+
+    - `^=` — starts with
+    - `$=` — ends with
+    - `*=` — contains
+
+    **Q3. Kya attribute selectors classes ki jagah use kar sakte hain?**
+
+    Yes, but it depends on the use case. Attribute selectors are useful when styling based on attributes, while classes are usually better for reusable and explicit styling patterns.
+
+    ### **⭐ One-line memory trick**
+
+    **Attribute selector = HTML element ko uske attribute ya attribute value ke basis par select karna.**
+
+
 58. Pseudo-classes? (`:hover`)
 59. Pseudo-elements? (`::before`)
 60. Combinators kya hain?
