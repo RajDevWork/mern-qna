@@ -7137,6 +7137,142 @@ Browser automatically validation kar dega.
 
 
 61. Box model kya hai?
+
+    ## **Hinglish Explanation**
+
+    **CSS Box Model ek concept hai jisme browser har HTML element ko ek rectangular box ke form mein treat karta hai.** Har element ki width, height aur uske around spacing ko Box Model ke through calculate kiya jata hai.
+
+    CSS Box Model ke 4 parts hote hain:
+
+    1. **Content** – Actual text, image ya element ka main content.
+    2. **Padding** – Content aur border ke beech ki internal spacing.
+    3. **Border** – Element ke content aur padding ke around boundary.
+    4. **Margin** – Element ke outside ki spacing, jo doosre elements se distance create karti hai.
+
+    ## **1. Box Model ke 4 parts**
+
+    Margin — Outer spacing
+
+    Border
+
+    Padding
+
+    ## **Content**
+
+    Text / Image
+
+    Center se outside ki taraf: Content → Padding → Border → Margin
+
+    ### **2. Example CSS**
+
+    ```
+    <div class="box">Hello World</div>
+    ```
+
+    ```
+    .box {
+    width: 200px;
+    height: 100px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 30px;
+    }
+    ```
+
+    Is example mein:
+
+    - `width: 200px` → content width
+    - `height: 100px` → content height
+    - `padding: 20px` → content ke around internal space
+    - `border: 5px` → boundary thickness
+    - `margin: 30px` → box ke outside spacing
+
+    ### **3. Actual width calculate kaise hoti hai?**
+
+    By default, `box-sizing: content-box` hota hai.
+
+    ## **Width calculation**
+
+    Content = 200px
+
+    Padding = 40px (20 + 20)
+
+    Border = 10px (5 + 5)
+
+    # **250px**
+
+    **Total width (margin excluded)**
+
+    Calculation:
+
+    \\[ 200 + 40 + 10 = 250\text{px} \\]
+
+    Margin add karne par total horizontal space occupied:
+
+    \\[ 250 + 60 = 310\text{px} \\]
+
+    Yahan 30px margin left aur 30px right hai.
+
+    ## **4.&#x20;**`box-sizing: border-box`**&#x20;kya karta hai?**
+
+    `border-box` use karne par CSS ki specified width ke andar content, padding aur border teeno include ho jaate hain.
+
+    ```
+    .box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    box-sizing: border-box;
+    }
+    ```
+
+    ## **Width comparison**
+
+    content-box
+
+    250px total
+
+    border-box
+
+    200px total
+
+    ```
+    /* Common project practice */
+    * {
+    box-sizing: border-box;
+    }
+    ```
+
+    Isi wajah se modern projects mein `box-sizing: border-box` commonly global set kiya jata hai, kyunki layout sizing predictable ho jaati hai.
+
+    ## **🎯 English Interview Answer**
+
+    > "The CSS Box Model describes how every HTML element is represented as a rectangular box. It consists of four parts: content, padding, border, and margin. Content is the actual element content, padding is the inner spacing, border surrounds the element, and margin creates outer spacing between elements. We commonly use `box-sizing: border-box` to make width and height calculations easier."
+
+    ### **Interview Follow-up**
+
+    **Q1. Padding aur margin mein kya difference hai?**
+
+    Padding is the internal spacing between content and border, while margin is the external spacing outside the border.
+
+    **Q2.&#x20;**`box-sizing: border-box`**&#x20;kya karta hai?**
+
+    It includes padding and border within the specified width and height, making layout sizing more predictable.
+
+    **Q3. Default&#x20;**`box-sizing`**&#x20;kya hota hai?**
+
+    By default, `box-sizing` is `content-box`, so padding and border are added to the specified width and height.
+
+    **Q4. Kya margin element ke total width mein include hota hai?**
+
+    No. Margin is outside the element's box dimensions, but it contributes to the overall space occupied in the layout.
+
+    ### **⭐ One-line memory trick**
+
+    **Content = actual data, Padding = inner space, Border = boundary, Margin = outer space.**
+
+
+
 62. margin vs padding?
 63. border kya hai?
 64. box-sizing kya hai?
