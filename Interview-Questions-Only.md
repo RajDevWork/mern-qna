@@ -6986,6 +6986,156 @@ Browser automatically validation kar dega.
 
 
 60. Combinators kya hain?
+
+    ## **Hinglish Explanation**
+
+    **CSS Combinators selectors ke beech relationship define karte hain, jisse hum HTML elements ko unke parent, child ya sibling relationship ke basis par select kar sakte hain.**
+
+    CSS mein 4 main combinators hote hain:
+
+    ### **1. Descendant Combinator (**`space`**)**
+
+    Parent ke andar kisi bhi level par present matching element ko select karta hai, chahe direct child ho ya nested child.
+
+    ```
+    <div class="parent">
+    <p>Direct child</p>
+
+    <section>
+        <p>Nested child</p>
+    </section>
+    </div>
+    ```
+
+    ```
+    .parent p {
+    color: red;
+    }
+    ```
+
+    **Dono&#x20;**`p`**&#x20;elements red honge**, kyunki dono `.parent` ke andar hain.
+
+    ### **2. Child Combinator (**`>`**)**
+
+    Sirf direct children ko select karta hai, nested descendants ko nahi.
+
+    ```
+    <div class="parent">
+    <p>Direct child</p>
+
+    <section>
+        <p>Nested child</p>
+    </section>
+    </div>
+    ```
+
+    ```
+    .parent > p {
+    color: blue;
+    }
+    ```
+
+    Sirf direct child wala `p` blue hoga. Nested `p` select nahi hoga.
+
+    ### **3. Adjacent Sibling Combinator (**`+`**)**
+
+    Kisi element ke immediately next sibling ko select karta hai, provided dono same parent ke children hain.
+
+    ```
+    <h2>Heading</h2>
+    <p>First paragraph</p>
+    <p>Second paragraph</p>
+    ```
+
+    ```
+    h2 + p {
+    color: green;
+    }
+    ```
+
+    Sirf `h2` ke immediately baad wala `p` green hoga.
+
+    ### **4. General Sibling Combinator (**`~`**)**
+
+    Target element ke baad aane wale **saare matching siblings** select karta hai, same parent ke andar.
+
+    ```
+    <h2>Heading</h2>
+    <p>First paragraph</p>
+    <div>Something else</div>
+    <p>Second paragraph</p>
+    ```
+
+    ```
+    h2 ~ p {
+    color: orange;
+    }
+    ```
+
+    `h2` ke baad aane wale dono `p` orange honge, even though unke beech `div` hai.
+
+    ## **Visual comparison**
+
+    ## **Combinators at a glance**
+
+    **space — Descendant**
+
+    Parent ke andar sab matching levels
+
+    `.parent p`
+
+    `>`**&#x20;— Direct child**
+
+    Sirf immediate children
+
+    `.parent > p`
+
+    `+`**&#x20;— Adjacent sibling**
+
+    Immediately next matching sibling
+
+    `h2 + p`
+
+    `~`**&#x20;— General sibling**
+
+    Aage ke sab matching siblings
+
+    `h2 ~ p`
+
+    ## **Quick Revision Table**
+
+    | Combinator | Name             | Selects                    |
+    | ---------- | ---------------- | -------------------------- |
+    | `A B`      | Descendant       | A ke andar kahin bhi B     |
+    | `A > B`    | Child            | A ka direct B child        |
+    | `A + B`    | Adjacent sibling | A ke turant baad B         |
+    | `A ~ B`    | General sibling  | A ke baad saare B siblings |
+
+    ## **🎯 English Interview Answer**
+
+    > "CSS combinators are used to define relationships between selectors. There are four main combinators: descendant, child, adjacent sibling, and general sibling. The descendant selects elements at any depth, the child selects direct children, the adjacent sibling selects the immediate next sibling, and the general sibling selects all matching siblings that come after an element."
+
+    ### **Interview Follow-up**
+
+    **Q1. Descendant aur child combinator mein kya difference hai?**
+
+    Descendant selects elements at any depth inside a parent, while the child combinator selects only direct children.
+
+    **Q2.&#x20;**`+`**&#x20;aur&#x20;**`~`**&#x20;mein kya difference hai?**
+
+    `+` selects only the immediately next matching sibling, while `~` selects all matching siblings that come after it.
+
+    **Q3. Kya sibling combinators same parent ke elements par work karte hain?**
+
+    Yes, both adjacent and general sibling combinators select elements that share the same parent.
+
+    ### **⭐ One-line memory trick**
+
+    **Space = anywhere inside,&#x20;**`>`**&#x20;= direct child,&#x20;**`+`**&#x20;= next one,&#x20;**`~`**&#x20;= all following siblings.**
+
+
+
+
 61. Box model kya hai?
 62. margin vs padding?
 63. border kya hai?
