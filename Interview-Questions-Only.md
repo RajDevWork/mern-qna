@@ -7385,6 +7385,140 @@ Browser automatically validation kar dega.
 
 
 63. border kya hai?
+
+    
+    ## **Hinglish Explanation**
+
+    CSS me **Border ek boundary ya line hoti hai jo HTML element ke content aur padding ko surround karti hai.**
+
+    Border ka use element ko visually separate karne, outline dene aur design improve karne ke liye hota hai.
+
+    CSS Box Model me Border, Padding ke bahar aur Margin ke andar hota hai.
+
+    [Box Model Demystified: Margin, Border, Padding & Content - Euron Daily | Euron Community](https://images.openai.com/static-rsc-4/aNhJ5Hv9YEE0LLuFCrQxMEDQ_IPKsc85eHhW6jgkh1zwJmushl24aMsEIfzZ-IBueplaLN4JEmixTRp5c4x0W5xoEd_awQCsUM_soM1dg3XTeGKNvuWjldtPtK3xRPEZG3XYVu6RLJtWWmE16OvBHxsAIugXrPIUK_szeuHn_9k?purpose=inline)
+
+    [euron.one](https://euron.one/community/posts/d14457ca-5699-4307-bef0-889364028e4c?utm_source=chatgpt.com)
+
+    ### **1. Border ke main properties**
+
+    CSS me border ki 3 main properties hoti hain:
+
+    | Property       | Use                 |
+    | -------------- | ------------------- |
+    | `border-width` | Border ki thickness |
+    | `border-style` | Border ka type      |
+    | `border-color` | Border ka color     |
+
+    ### **2. Example**
+
+    ```
+    <div class="box">Hello World</div>
+    ```
+
+    ```
+    .box {
+    border-width: 2px;
+    border-style: solid;
+    border-color: black;
+    }
+    ```
+
+    **Shorthand property:**
+
+    ```
+    .box {
+    border: 2px solid black;
+    }
+    ```
+
+    Yahan:
+
+    - `2px` → Border thickness
+    - `solid` → Border style
+    - `black` → Border color
+
+    ### **3. Common Border Styles**
+
+    solid
+
+    solid
+
+    dashed
+
+    dashed
+
+    dotted
+
+    dotted
+
+    double
+
+    double
+
+    Other styles: `none`, `hidden`, `groove`, `ridge`, `inset`, `outset`.
+
+    ### **4. Individual Side Borders**
+
+    Aap har side ka border separately bhi set kar sakte ho:
+
+    ```
+    .box {
+    border-top: 2px solid red;
+    border-right: 2px solid blue;
+    border-bottom: 2px solid green;
+    border-left: 2px solid black;
+    }
+    ```
+
+    ### **5. Border Radius**
+
+    `border-radius` ka use element ke corners ko rounded banane ke liye hota hai.
+
+    ```
+    .box {
+    border: 2px solid black;
+    border-radius: 10px;
+    }
+    ```
+
+    Circular element banane ke liye:
+
+    ```
+    .circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    }
+    ```
+
+    ## **🎯 English Interview Answer**
+
+    "Border is a CSS property used to create a boundary around an HTML element. It appears between padding and margin in the CSS Box Model. We can control its width, style, and color using properties like `border-width`, `border-style`, and `border-color`. We can also use `border-radius` to create rounded corners."
+
+    ### **Interview Follow-up**
+
+    **Q1. What are the three main border properties?**
+
+    `border-width`, `border-style`, and `border-color`.
+
+    **Q2. What is the difference between&#x20;**`border`**&#x20;and&#x20;**`outline`**?**
+
+    Border is part of the CSS Box Model, while outline is drawn outside the border and does not occupy layout space.
+
+    **Q3. What is&#x20;**`border-radius`**?**
+
+    It is used to make the corners of an element rounded.
+
+    **Q4. Does border affect element width?**
+
+    Yes. By default, with `box-sizing: content-box`, border adds to the total width and height. With `border-box`, it is included within the specified dimensions.
+
+    ### **⭐ One-line memory trick**
+
+    **Border = Element ki boundary | Padding = Andar ki space | Margin = Bahar ki space**
+
+
+
 64. box-sizing kya hai?
 65. content-box vs border-box?
 66. display property kya hai?
