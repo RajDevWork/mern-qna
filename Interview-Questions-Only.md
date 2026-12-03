@@ -7520,6 +7520,140 @@ Browser automatically validation kar dega.
 
 
 64. box-sizing kya hai?
+
+    ## **Hinglish Explanation**
+
+    CSS me `box-sizing`**&#x20;property decide karti hai ki kisi element ki given width aur height me padding aur border include honge ya nahi.**
+
+    Iske mainly 2 values hoti hain:
+
+    1. `content-box` (Default)
+    2. `border-box`
+
+    ### **1. content-box (Default)**
+
+    Isme `width` aur `height` sirf content ke liye hoti hai. Padding aur border extra add hote hain.
+
+    ```
+    .box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    box-sizing: content-box;
+    }
+    ```
+
+    **Actual width calculation:**
+
+    CONTENT-BOX WIDTH
+
+    Content
+
+    **200px**
+
+    Left + Right Padding
+
+    **40px**
+
+    Left + Right Border
+
+    **10px**
+
+    **Total width**
+
+    # **250px**
+
+    Yaani aapne width 200px di, lekin actual element width 250px ho gayi.
+
+    ### **2. border-box**
+
+    Isme given width aur height ke andar hi content, padding aur border include hote hain.
+
+    ```
+    .box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    box-sizing: border-box;
+    }
+    ```
+
+    **Actual width calculation:**
+
+    BORDER-BOX WIDTH
+
+    Total declared width
+
+    **200px**
+
+    Left + Right Padding
+
+    **40px**
+
+    Left + Right Border
+
+    **10px**
+
+    Remaining content width
+
+    **150px**
+
+    **Total width**
+
+    # **200px**
+
+    Yaani element ki total width 200px hi rahegi.
+
+    ### **3. Real projects me kya use karte hain?**
+
+    Generally modern projects me `border-box` use karte hain, taaki layout calculations predictable rahen.
+
+    ```
+    * {
+    box-sizing: border-box;
+    }
+    ```
+
+    Isse sabhi elements ke liye `border-box` apply ho jayega.
+
+    ### **4. Quick Comparison**
+
+    | `content-box`                             | `border-box`                                |
+    | ----------------------------------------- | ------------------------------------------- |
+    | Default value                             | Manually set karna hota hai                 |
+    | Width only content ki hoti hai            | Width me padding + border included          |
+    | Padding aur border extra add hote hain    | Padding aur border specified width ke andar |
+    | Layout calculations complex ho sakti hain | Layout calculations easier hoti hain        |
+
+    ## **🎯 English Interview Answer**
+
+    "Box-sizing is a CSS property that controls how the width and height of an element are calculated. By default, it uses content-box, where padding and border are added to the specified dimensions. With border-box, padding and border are included within the specified width and height. In modern projects, we commonly use border-box because it makes layout calculations easier."
+
+    ### **Interview Follow-up**
+
+    **Q1. What is the default value of box-sizing?**
+
+    The default value is `content-box`.
+
+    **Q2. What is the main difference between content-box and border-box?**
+
+    Content-box adds padding and border outside the specified width, whereas border-box includes them inside the specified width.
+
+    **Q3. Why do we use&#x20;**`box-sizing: border-box`**?**
+
+    It makes element sizing predictable and helps avoid unexpected layout overflow.
+
+    **Q4. Does margin get included in border-box?**
+
+    No. Margin always remains outside the element's border box.
+
+    ### **⭐ One-line memory trick**
+
+    - `content-box` = Width + Padding + Border
+    - `border-box` = Width includes Padding + Border
+
+
+
 65. content-box vs border-box?
 66. display property kya hai?
 67. block vs inline vs inline-block?
