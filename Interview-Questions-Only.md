@@ -7785,6 +7785,211 @@ Browser automatically validation kar dega.
 
 
 66. display property kya hai?
+
+    ## **Hinglish Explanation**
+
+    CSS me `display`**&#x20;property decide karti hai ki HTML element page par kaise behave aur arrange hoga.**
+
+    Matlab element new line par aayega, same line me rahega, ya flexible/grid layout me display hoga.
+
+    CSS me commonly ye display values use hoti hain:
+
+    1. `block`
+    2. `inline`
+    3. `inline-block`
+    4. `none`
+    5. `flex`
+    6. `grid`
+
+    ### **1. Display: Block**
+
+    Block element hamesha new line se start hota hai aur normally available parent width occupy karta hai.
+
+    ```
+    .box {
+    display: block;
+    }
+    ```
+
+    **Examples:** `<div>`, `<p>`, `<h1>`, `<section>`
+
+    BLOCK ELEMENTS
+
+    Block 1
+
+    Block 2
+
+    Har element new line par aata hai.
+
+    ### **2. Display: Inline**
+
+    Inline elements same line me display hote hain. Ye sirf apne content jitni width lete hain.
+
+    ```
+    .box {
+    display: inline;
+    }
+    ```
+
+    **Examples:** `<span>`, `<a>`, `<strong>`
+
+    INLINE ELEMENTS
+
+    Item 1
+
+    Item 2
+
+    Item 3
+
+    Elements same line me rehte hain, available space ke according wrap ho sakte hain.
+
+    **Important:** Inline elements par `width` aur `height` normally apply nahi hoti.
+
+    ### **3. Display: Inline-block**
+
+    Inline-block me inline aur block dono ki properties hoti hain.
+
+    - Same line me display hota hai.
+    - Width aur height set kar sakte hain.
+    - Padding aur margin bhi apply kar sakte hain.
+
+    ```
+    .box {
+    display: inline-block;
+    width: 100px;
+    height: 50px;
+    }
+    ```
+
+    INLINE-BLOCK ELEMENTS
+
+    Item 1
+
+    Item 2
+
+    Item 3
+
+    Same line me hain aur fixed dimensions bhi hain.
+
+    ### **4. Display: None**
+
+    `display: none` element ko page se completely hide kar deta hai.
+
+    ```
+    .box {
+    display: none;
+    }
+    ```
+
+    - Element visible nahi hota.
+    - Element layout me space bhi occupy nahi karta.
+    - JavaScript se condition ke according show/hide kar sakte hain.
+
+    ### **5. Display: Flex**
+
+    Flexbox ka use elements ko one-dimensional layout me arrange karne ke liye hota hai (row ya column).
+
+    ```
+    .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    }
+    ```
+
+    **Common use:** Navbar, buttons alignment, cards layout.
+
+    FLEX LAYOUT
+
+    Card 1
+
+    Card 2
+
+    Card 3
+
+    ### **6. Display: Grid**
+
+    CSS Grid ka use two-dimensional layout banane ke liye hota hai, jisme rows aur columns dono control kar sakte hain.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    }
+    ```
+
+    **Common use:** Dashboard layouts, image galleries, product grids.
+
+    GRID LAYOUT
+
+    ### **1**
+
+    ### **2**
+
+    ### **3**
+
+    ### **4**
+
+    ### **5**
+
+    ### **6**
+
+    ## **Quick Comparison**
+
+    | Display        | Behaviour                          |
+    | -------------- | ---------------------------------- |
+    | `block`        | New line, full available width     |
+    | `inline`       | Same line, content width           |
+    | `inline-block` | Same line + width/height support   |
+    | `none`         | Completely hidden, no layout space |
+    | `flex`         | Flexible row/column layout         |
+    | `grid`         | Row and column-based layout        |
+
+    ## **🎯 English Interview Answer**
+
+    "The CSS display property controls how an HTML element is displayed in the layout. Common values are block, inline, inline-block, none, flex, and grid. For example, block elements start on a new line, inline elements stay in the same line, and flex and grid are used to create layouts. We use display none to hide an element completely."
+
+    ### **Interview Follow-up**
+
+    **Q1. What is the difference between block and inline?**
+
+    Block elements start on a new line and normally take full available width. Inline elements stay in the same line and take only the required content width.
+
+    **Q2. Difference between inline and inline-block?**
+
+    Inline elements normally don't support custom width and height, whereas inline-block elements support both.
+
+    **Q3. Difference between&#x20;**`display: none`**&#x20;and&#x20;**`visibility: hidden`**?**
+
+    - `display: none` → Element hide hota hai aur space bhi remove ho jati hai.
+    - `visibility: hidden` → Element hide hota hai, lekin uski layout space reserved rehti hai.
+
+    **Q4. Flex vs Grid?**
+
+    Flex is mainly used for one-dimensional layouts (row or column), while Grid is used for two-dimensional layouts (rows and columns).
+
+    **Q5. Can we change an element's default display property?**
+
+    Yes. For example, we can make a `div` inline or a `span` block using CSS.
+
+    ### **⭐ One-line memory trick**
+
+    - Block = New line
+    - Inline = Same line
+    - Inline-block = Same line + dimensions
+    - None = Hide completely
+    - Flex = One-dimensional layout
+    - Grid = Two-dimensional layout
+
+    **Interview duration:** \~2 minutes
+
+    &#x20;Position property kya hai? (static, relative, absolute, fixed, sticky)
+
+
+
+
 67. block vs inline vs inline-block?
 68. display: none vs visibility: hidden?
 69. position property?
