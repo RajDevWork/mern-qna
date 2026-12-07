@@ -8154,6 +8154,150 @@ Browser automatically validation kar dega.
 
 
 68. display: none vs visibility: hidden?
+
+    # **CSS Display: none vs Visibility: hidden kya hai?**
+
+    ## **Hinglish Explanation**
+
+    Dono CSS properties ka use HTML elements ko **hide (invisible)** karne ke liye hota hai, lekin dono ke behaviour me ek important difference hai.
+
+    ### **1. display: none**
+
+    `display: none` element ko completely hide kar deta hai aur uski layout space bhi remove kar deta hai.
+
+    ```
+    .box {
+    display: none;
+    }
+    ```
+
+    **Behaviour:**
+
+    - Element visible nahi hota.
+    - Element page ke layout me space occupy nahi karta.
+    - Baaki elements uski jagah le lete hain.
+
+    DISPLAY: NONE
+
+    Box 1
+
+    Box 3
+
+    Box 2 hide hai aur uski space bhi remove ho gayi.
+
+    ### **2. visibility: hidden**
+
+    `visibility: hidden` element ko invisible kar deta hai, lekin uski layout space reserved rehti hai.
+
+    ```
+    .box {
+    visibility: hidden;
+    }
+    ```
+
+    **Behaviour:**
+
+    - Element visible nahi hota.
+    - Element ki original space occupied rehti hai.
+    - Baaki elements apni original position par rehte hain.
+
+    VISIBILITY: HIDDEN
+
+    Box 1
+
+    *Box 2 (Invisible)*
+
+    Box 3
+
+    Box 2 invisible hai, lekin uski space reserved hai.
+
+    ### **3. Practical Code Example**
+
+    ```
+    <div>Box 1</div>
+    <div class="box2">Box 2</div>
+    <div>Box 3</div>
+    ```
+
+    **Using display: none**
+
+    ```
+    .box2 {
+    display: none;
+    }
+    ```
+
+    Output:
+
+    ```
+    Box 1
+    Box 3
+    ```
+
+    **Using visibility: hidden**
+
+    ```
+    .box2 {
+    visibility: hidden;
+    }
+    ```
+
+    Output:
+
+    ```
+    Box 1
+    (empty space)
+    Box 3
+    ```
+
+    ## **4. Quick Comparison**
+
+    | Feature                    | display: none           | visibility: hidden       |
+    | -------------------------- | ----------------------- | ------------------------ |
+    | Element visible            | No                      | No                       |
+    | Layout space               | Removed                 | Reserved                 |
+    | Other elements shift       | Yes                     | No                       |
+    | Element rendered in layout | No                      | Yes                      |
+    | Common use                 | Completely hide element | Hide but preserve layout |
+
+    ## **🎯 English Interview Answer**
+
+    "Both display none and visibility hidden are used to hide HTML elements. The main difference is that display none completely removes the element from the layout, while visibility hidden hides the element but preserves its space. We use display none when we don't need the element's space, and visibility hidden when we want to maintain the layout."
+
+    ### **Interview Follow-up**
+
+    **Q1. Which property removes the element's space?**
+
+    `display: none` removes the element's space from the layout.
+
+    **Q2. Does visibility hidden affect other elements' positions?**
+
+    No. It preserves the element's space, so other elements generally maintain their positions.
+
+    **Q3. Can we make a hidden element visible again?**
+
+    Yes.
+
+    ```
+    .box {
+    display: block;
+    /* or */
+    visibility: visible;
+    }
+    ```
+
+    **Q4. What is the difference between opacity: 0 and visibility: hidden?**
+
+    - `opacity: 0` makes an element transparent, but it can still receive pointer events and keyboard focus.
+    - `visibility: hidden` hides it and normally prevents interaction and focus.
+
+    ### **⭐ One-line memory trick**
+
+    - `display: none` = Hide + Space removed.
+    - `visibility: hidden` = Hide + Space reserved.
+
+
+
 69. position property?
 70. static vs relative vs absolute vs fixed vs sticky?
 71. Flexbox kya hai?
