@@ -8299,6 +8299,232 @@ Browser automatically validation kar dega.
 
 
 69. position property?
+
+    # **CSS Position Property kya hai?**
+
+    ## **Hinglish Explanation**
+
+    CSS me `position`**&#x20;property decide karti hai ki kisi HTML element ko webpage par kahan place karna hai aur uski positioning kaise control hogi.**
+
+    CSS Position ki 5 main values hoti hain:
+
+    1. `static`
+    2. `relative`
+    3. `absolute`
+    4. `fixed`
+    5. `sticky`
+
+    Inko samajhna important hai kyunki real projects me navbar, dropdown, modal, tooltip aur sidebar banane me use hoti hain.
+
+    ### **1. Position: static**
+
+    Ye HTML elements ki **default positioning** hoti hai.
+
+    ```
+    .box {
+    position: static;
+    }
+    ```
+
+    - Element normal document flow me rehta hai.
+    - `top`, `right`, `bottom`, `left` properties normally iska position change nahi karti.
+    - Har element by default static hota hai, jab tak doosri positioning apply na karein.
+
+    ### **2. Position: relative**
+
+    Relative positioning me element apni original position ke according move hota hai.
+
+    ```
+    .box {
+    position: relative;
+    top: 20px;
+    left: 30px;
+    }
+    ```
+
+    - Element apni original position se 20px neeche aur 30px right move karega.
+    - Original layout space reserved rehti hai.
+    - Iska use absolute positioned child element ke reference ke liye bhi hota hai.
+
+    **Relative positioning**
+
+    Original position
+
+    Moved element
+
+    20px down + 30px right (illustrative)
+
+    Original space reserved rehti hai.
+
+    ### **3. Position: absolute**
+
+    Absolute positioning me element normal document flow se remove ho jata hai.
+
+    ```
+    .parent {
+    position: relative;
+    }
+
+    .child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    }
+    ```
+
+    - Element apne nearest positioned ancestor ke according position hota hai.
+    - Positioned ancestor nahi mila toh initial containing block (usually viewport) reference hota hai.
+    - Original layout space reserved nahi rehti.
+
+    **Real example:** Card ke top-right corner me discount badge ya image par icon.
+
+    **Absolute positioning**
+
+    **Product Card**
+
+    20% OFF
+
+    Product Image
+
+    Badge card ke top-right corner par positioned hai.
+
+    ### **4. Position: fixed**
+
+    Fixed positioning me element viewport ke according position hota hai.
+
+    ```
+    .button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    }
+    ```
+
+    - Element normal document flow se remove ho jata hai.
+    - Page scroll karne par bhi apni fixed position par rehta hai.
+    - Usually viewport ke reference se position hota hai.
+
+    **Real example:** WhatsApp floating button, back-to-top button, fixed support button.
+
+    **Fixed positioning**
+
+    Website content
+
+    More content...
+
+    Chat button
+
+    Actual fixed button scrolling ke dauran viewport par same position maintain karta hai.
+
+    ### **5. Position: sticky**
+
+    Sticky positioning me element initially normal document flow me rehta hai, lekin scrolling ke waqt defined offset par stick ho jata hai.
+
+    ```
+    .header {
+    position: sticky;
+    top: 0;
+    }
+    ```
+
+    - Initially normal flow me rehta hai.
+    - Scroll karne par `top: 0` par stick ho jata hai.
+    - Apne scrolling container ki boundaries ke andar kaam karta hai.
+    - Sticky ke liye `top`, `bottom`, `left` ya `right` me se suitable offset dena important hai.
+
+    **Real example:** Sticky navbar, table headers, section headings.
+
+    **Sticky positioning**
+
+    Sticky Navbar (top: 0)
+
+    Page content
+
+    Section 1
+
+    Section 2
+
+    Scroll karne par navbar top par stick rehta hai.
+
+    ## **6. Quick Comparison**
+
+    | Position   | Behaviour                        | Layout space |
+    | ---------- | -------------------------------- | ------------ |
+    | `static`   | Normal document flow             | Reserved     |
+    | `relative` | Original position se move        | Reserved     |
+    | `absolute` | Positioned ancestor ke according | Removed      |
+    | `fixed`    | Viewport ke according            | Removed      |
+    | `sticky`   | Scroll par stick hota hai        | Reserved     |
+
+    ## **7. Relative vs Absolute (Important Interview Question)**
+
+    Ye dono interview me frequently pooche jaate hain.
+
+    **Relative:**
+
+    - Element apni original position ke according move hota hai.
+    - Original space reserved rehti hai.
+
+    **Absolute:**
+
+    - Element nearest positioned ancestor ke according position hota hai.
+    - Normal layout se remove ho jata hai.
+
+    ```
+    .parent {
+    position: relative;
+    height: 200px;
+    }
+
+    .child {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    }
+    ```
+
+    Yahan `.child` apne `.parent` ke top-right corner se position calculate karega.
+
+    ## **🎯 English Interview Answer**
+
+    "CSS position property controls how an element is placed on a webpage. It has five main values: static, relative, absolute, fixed, and sticky. Static is the default position, relative moves an element from its original position, absolute positions it relative to its nearest positioned ancestor, fixed stays relative to the viewport, and sticky sticks during scrolling."
+
+    ### **Interview Follow-up**
+
+    **Q1. What is the default position value?**
+
+    `static` is the default position value.
+
+    **Q2. Difference between relative and absolute?**
+
+    Relative keeps its original layout space, while absolute removes the element from the normal document flow.
+
+    **Q3. Difference between fixed and sticky?**
+
+    Fixed stays attached to the viewport, whereas sticky behaves normally at first and sticks when the scrolling threshold is reached.
+
+    **Q4. Why do we use position: relative on a parent?**
+
+    To make it the positioning reference for its absolutely positioned child.
+
+    **Q5. What is the use of top, right, bottom and left?**
+
+    These properties control the offset or position of an element, depending on its positioning scheme.
+
+    **Q6. Does z-index work with position?**
+
+    Yes, `z-index` commonly controls the stacking order of positioned elements. It also applies to flex and grid items and certain other elements.
+
+    ### **⭐ One-line memory trick**
+
+    - `static` = Normal position
+    - `relative` = Apni position se move
+    - `absolute` = Parent ke reference se position
+    - `fixed` = Viewport par fixed
+    - `sticky` = Scroll par stick
+
+
+
 70. static vs relative vs absolute vs fixed vs sticky?
 71. Flexbox kya hai?
 72. flex container vs item?
