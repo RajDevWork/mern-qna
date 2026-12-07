@@ -7991,6 +7991,168 @@ Browser automatically validation kar dega.
 
 
 67. block vs inline vs inline-block?
+
+    # **Block vs Inline vs Inline-block kya hai?**
+
+    ## **Hinglish Explanation**
+
+    CSS me `block`, `inline` aur `inline-block` display property ki values hain. Ye decide karti hain ki HTML elements page par kaise arrange honge aur unki width, height aur spacing kaise behave karegi.
+
+    ### **1. Display: Block**
+
+    Block elements hamesha new line se start hote hain aur normally parent ki available full width occupy karte hain.
+
+    ```
+    .box {
+    display: block;
+    width: 200px;
+    height: 80px;
+    }
+    ```
+
+    **Examples:** `<div>`, `<p>`, `<h1>`, `<section>`
+
+    BLOCK ELEMENT
+
+    Element 1
+
+    Element 2
+
+    Har element new line se start hota hai.
+
+    **Important points:**
+
+    - New line se start hota hai.
+    - Normally full available width leta hai.
+    - Width aur height set kar sakte hain.
+    - Margin aur padding supported hain.
+
+    ### **2. Display: Inline**
+
+    Inline elements same line me display hote hain aur sirf apne content jitni width lete hain.
+
+    ```
+    .box {
+    display: inline;
+    width: 200px;
+    height: 80px;
+    }
+    ```
+
+    **Examples:** `<span>`, `<a>`, `<strong>`, `<em>`
+
+    INLINE ELEMENTS
+
+    Element 1
+
+    Element 2
+
+    Element 3
+
+    Elements same line me rehte hain.
+
+    **Important points:**
+
+    - New line se start nahi hota.
+    - Sirf content jitni width leta hai.
+    - Custom width aur height normally apply nahi hoti.
+    - Horizontal padding aur margin apply hote hain; vertical spacing layout ko normally affect nahi karti.
+
+    ### **3. Display: Inline-block**
+
+    Inline-block me inline aur block dono ka behaviour hota hai.
+
+    ```
+    .box {
+    display: inline-block;
+    width: 200px;
+    height: 80px;
+    }
+    ```
+
+    INLINE-BLOCK ELEMENTS
+
+    Element 1
+
+    Element 2
+
+    Element 3
+
+    Same line me hain aur custom width/height bhi apply hain.
+
+    **Important points:**
+
+    - Same line me display hota hai.
+    - Width aur height set kar sakte hain.
+    - Margin aur padding properly work karte hain.
+    - Available space khatam hone par next line me wrap ho sakta hai.
+
+    ## **4. Practical Comparison**
+
+    | Feature               | Block        | Inline                             | Inline-block |
+    | --------------------- | ------------ | ---------------------------------- | ------------ |
+    | New line              | Yes          | No                                 | No           |
+    | Full width by default | Normally yes | No                                 | No           |
+    | Custom width          | Yes          | No                                 | Yes          |
+    | Custom height         | Yes          | No                                 | Yes          |
+    | Padding               | All sides    | Horizontal normally affects layout | All sides    |
+    | Margin                | All sides    | Horizontal normally affects layout | All sides    |
+
+    ## **5. Real Project Example**
+
+    Maan lo aapko buttons ek hi line me dikhane hain aur unki width/height bhi control karni hai.
+
+    ```
+    <button class="btn">Login</button>
+    <button class="btn">Register</button>
+    ```
+
+    ```
+    .btn {
+    display: inline-block;
+    width: 120px;
+    height: 40px;
+    padding: 10px;
+    margin: 5px;
+    }
+    ```
+
+    Yahan `inline-block` useful hai kyunki buttons same line me rahenge aur unki dimensions bhi control kar sakte hain.
+
+    ## **🎯 English Interview Answer**
+
+    "Block, inline, and inline-block are three CSS display values. Block elements start on a new line and normally take the full available width. Inline elements stay in the same line and do not normally support custom width and height. Inline-block elements stay in the same line but allow us to set width and height."
+
+    ### **Interview Follow-up**
+
+    **Q1. Can we set width and height on inline elements?**
+
+    No, not normally. We can use inline-block if we need custom width and height.
+
+    **Q2. Does inline-block start on a new line?**
+
+    No, it stays in the same line unless there is not enough horizontal space.
+
+    **Q3. Is a div block or inline by default?**
+
+    A `div` is block-level by default.
+
+    **Q4. Is a span block or inline by default?**
+
+    A `span` is inline by default.
+
+    **Q5. What is the difference between inline-block and flex?**
+
+    Inline-block controls how an individual element participates in the surrounding text flow. Flex is a layout system used to arrange and align child elements inside a container.
+
+    ### **⭐ One-line memory trick**
+
+    - **Block** = New line + Full available width.
+    - **Inline** = Same line + Content width.
+    - **Inline-block** = Same line + Custom width/height.
+
+
+
 68. display: none vs visibility: hidden?
 69. position property?
 70. static vs relative vs absolute vs fixed vs sticky?
