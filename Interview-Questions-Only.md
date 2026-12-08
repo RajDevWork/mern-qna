@@ -9211,6 +9211,120 @@ Browser automatically validation kar dega.
 
 
 73. justify-content?
+
+    ## **Hinglish Explanation**
+
+    `justify-content` CSS Flexbox ki property hai. Iska use **main axis (primary direction)** par flex items ko align ya distribute karne ke liye hota hai.
+
+    Simple words mein, parent container ke andar items ke beech space aur unki horizontal/vertical positioning control karta hai (direction par depend karta hai).
+
+    ```
+    .container {
+    display: flex;
+    justify-content: center;
+    }
+    ```
+
+    ### **justify-content ki important values**
+
+    **1. flex-start** – Items starting position par
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **2. center** – Items center mein
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **3. flex-end** – Items ending position par
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **4. space-between** – First aur last item edges par, remaining space beech mein
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **5. space-around** – Har item ke around equal space
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **6. space-evenly** – Items ke beech aur edges par equal space
+
+    **1**
+
+    **2**
+
+    **3**
+
+    ### **Practical Example**
+
+    Suppose website navbar mein logo left side aur menu right side rakhna hai:
+
+    ```
+    .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+    ```
+
+    ### **Important: justify-content vs align-items**
+
+    | Property          | Purpose                  |
+    | ----------------- | ------------------------ |
+    | `justify-content` | Main axis par alignment  |
+    | `align-items`     | Cross axis par alignment |
+
+    **Note:** `flex-direction: row` mein main axis horizontal hoti hai. `flex-direction: column` mein main axis vertical ho jaati hai.
+
+    ## **🎯 English Interview Answer**
+
+    "Justify-content is a Flexbox property used to align and distribute flex items along the main axis. It provides values like flex-start, center, flex-end, space-between, space-around, and space-evenly. We commonly use it to manage spacing and alignment between elements."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of justify-content?**
+
+    `flex-start`.
+
+    **2. Difference between space-between and space-around?**
+
+    - `space-between`: Equal space between items, but no extra space at the outer edges.
+    - `space-around`: Equal space around each item.
+
+    **3. Does justify-content work without display: flex?**
+
+    No, it is primarily used with Flexbox (and also applies to CSS Grid alignment contexts).
+
+    **4. Does justify-content always work horizontally?**
+
+    No. It works along the main axis. Its direction depends on `flex-direction`.
+
+    ### **⭐ One-line memory trick**
+
+    **justify-content = Main Axis Alignment | align-items = Cross Axis Alignment**
+
+
+
 74. align-items?
 75. flex-wrap?
 76. flex-grow/shrink/basis?
