@@ -9326,6 +9326,133 @@ Browser automatically validation kar dega.
 
 
 74. align-items?
+
+    ## **Hinglish Explanation**
+
+    `align-items` CSS Flexbox ki property hai. Iska use **cross axis par flex items ko align** karne ke liye hota hai.
+
+    Simple words mein, parent container ke andar child elements ki vertical ya horizontal alignment control karta hai, depending on `flex-direction`.
+
+    ```
+    .container {
+    display: flex;
+    align-items: center;
+    }
+    ```
+
+    ### **align-items ki important values**
+
+    **1. stretch (Default)** – Items available space mein stretch hote hain.
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **2. flex-start** – Items cross-axis ke starting point par.
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **3. center** – Items center mein.
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **4. flex-end** – Items cross-axis ke ending point par.
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **5. baseline** – Items apne text baseline ke according align hote hain.
+
+    # **A**
+
+    ## **B**
+
+    # **C**
+
+    ### **Practical Example**
+
+    Suppose navbar mein logo aur menu ko vertically center align karna hai:
+
+    ```
+    .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+    ```
+
+    Yahan:
+
+    - `justify-content: space-between` → Logo aur menu ke beech horizontal spacing.
+    - `align-items: center` → Dono vertically center align honge.
+
+    ## **justify-content vs align-items**
+
+    | Property          | Alignment  |
+    | ----------------- | ---------- |
+    | `justify-content` | Main axis  |
+    | `align-items`     | Cross axis |
+
+    **Important:** Agar `flex-direction: row` hai, toh:
+
+    - Main axis = Horizontal
+    - Cross axis = Vertical
+
+    Agar `flex-direction: column` hai, toh:
+
+    - Main axis = Vertical
+    - Cross axis = Horizontal
+
+    ## **🎯 English Interview Answer**
+
+    "Align-items is a Flexbox property used to align flex items along the cross axis. It provides values like flex-start, center, flex-end, stretch, and baseline. We commonly use it to vertically center elements inside a flex container."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of align-items?**
+
+    `stretch`.
+
+    **2. Difference between align-items and align-content?**
+
+    - `align-items` aligns individual items along the cross axis.
+    - `align-content` controls spacing between multiple flex lines when wrapping is enabled.
+
+    **3. Can we center an element using Flexbox?**
+
+    Yes, we can use:
+
+    ```
+    .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+    ```
+
+    **4. Does align-items work horizontally?**
+
+    Yes, when `flex-direction: column` is used, the cross axis becomes horizontal.
+
+    ### **⭐ One-line memory trick**
+
+    **justify-content = Main Axis | align-items = Cross Axis**
+
+
+
 75. flex-wrap?
 76. flex-grow/shrink/basis?
 77. center align kaise karte ho?
