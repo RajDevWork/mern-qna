@@ -10053,6 +10053,176 @@ Browser automatically validation kar dega.
 
 
 79. grid-template-columns?
+
+    # **grid-template-columns kya hai?**
+
+    ## **Hinglish Explanation**
+
+    `grid-template-columns` CSS Grid ki property hai. Iska use **Grid container mein columns ki number aur unki width define karne** ke liye hota hai.
+
+    Simple words mein, decide karte hain ki layout mein kitne columns honge aur har column kitni space occupy karega.
+
+    ### **1. Fixed Width Columns**
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: 200px 300px 200px;
+    gap: 10px;
+    }
+    ```
+
+    Ismein 3 columns create honge:
+
+    - First column: 200px
+    - Second column: 300px
+    - Third column: 200px
+
+    Fixed width columns
+
+    **200px**
+
+    **300px**
+
+    **200px**
+
+    ### **2. Equal Width Columns using fr**
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    }
+    ```
+
+    Yahan 3 equal-width columns create honge.
+
+    Short syntax:
+
+    ```
+    grid-template-columns: repeat(3, 1fr);
+    ```
+
+    3 equal columns
+
+    ### **1**
+
+    1fr
+
+    ### **2**
+
+    1fr
+
+    ### **3**
+
+    1fr
+
+    ### **3. Different Fraction Values**
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    }
+    ```
+
+    Ismein columns ka ratio 1:2:1 hoga.
+
+    1fr : 2fr : 1fr
+
+    **1fr**
+
+    **2fr**
+
+    **1fr**
+
+    Second column baaki dono columns ke comparison mein double space lega.
+
+    ### **4. repeat() Function**
+
+    Agar multiple equal columns create karne hain, toh `repeat()` use kar sakte hain.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    }
+    ```
+
+    Ye equivalent hai:
+
+    ```
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    ```
+
+    ### **5. minmax() Function**
+
+    `minmax()` kisi column ki minimum aur maximum width define karta hai.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+    }
+    ```
+
+    - Minimum width: 200px
+    - Maximum width: Available space ke according.
+
+    ### **6. Responsive Grid using auto-fit**
+
+    Real-world projects mein responsive product cards ke liye ye pattern kaafi useful hai:
+
+    ```
+    .products {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+    gap: 20px;
+    }
+    ```
+
+    Ismein screen width ke according columns automatically adjust hote hain.
+
+    ## **🎯 English Interview Answer**
+
+    "Grid-template-columns is a CSS Grid property used to define the number and width of columns in a grid container. We can use fixed values like pixels, flexible units like fr, and functions like repeat() and minmax(). It is commonly used to create responsive layouts."
+
+    ### **Interview Follow-up**
+
+    **1. What is the difference between 1fr and 200px?**
+
+    `200px` gives a fixed width, whereas `1fr` takes a fraction of the available space.
+
+    **2. What is the use of repeat()?**
+
+    It helps create repeated column patterns without writing the same value multiple times.
+
+    **3. What is minmax()?**
+
+    It defines the minimum and maximum size of a grid track.
+
+    **4. What is the difference between auto-fit and auto-fill?**
+
+    - `auto-fit`: Collapses empty tracks so existing items can expand.
+    - `auto-fill`: Keeps available empty tracks reserved.
+
+    **5. Can we mix px and fr?**
+
+    Yes.
+
+    ```
+    grid-template-columns: 200px 1fr 2fr;
+    ```
+
+    ### **⭐ One-line memory trick**
+
+    **grid-template-columns = Kitne columns + Har column ki width.**
+
+
+
 80. gap kya hai?
 81. flexbox vs grid difference?
 82. Media queries kya hain?
