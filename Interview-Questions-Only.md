@@ -9875,6 +9875,183 @@ Browser automatically validation kar dega.
 
 
 78. CSS Grid kya hai?
+
+    # **CSS Grid kya hai?**
+
+    ## **Hinglish Explanation**
+
+    CSS Grid ek **two-dimensional layout system** hai, jiska use web page ke elements ko rows aur columns mein arrange karne ke liye hota hai.
+
+    Simple words mein, Flexbox mainly one-dimensional layout (row ya column) handle karta hai, jabki CSS Grid simultaneously rows aur columns dono ko control kar sakta hai.
+
+    Example: Dashboard, admin panel, product listing, image gallery aur complex website layouts banane mein CSS Grid useful hai.
+
+    ### **1. CSS Grid kaise enable karte hain?**
+
+    Parent container par `display: grid` apply karte hain.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    }
+    ```
+
+    Yahan:
+
+    - `display: grid` → Grid layout enable karta hai.
+    - `grid-template-columns` → 3 equal columns create karta hai.
+    - `gap` → Rows aur columns ke beech spacing deta hai.
+
+    ### **2. Grid ka visual example**
+
+    3 Columns × 2 Rows
+
+    # **1**
+
+    # **2**
+
+    # **3**
+
+    # **4**
+
+    # **5**
+
+    # **6**
+
+    ### **3. Important CSS Grid Properties**
+
+    | Property                | Purpose                              |
+    | ----------------------- | ------------------------------------ |
+    | `display: grid`         | Grid enable karta hai                |
+    | `grid-template-columns` | Columns define karta hai             |
+    | `grid-template-rows`    | Rows define karta hai                |
+    | `gap`                   | Rows/columns ke beech spacing        |
+    | `grid-column`           | Item ko columns mein span karata hai |
+    | `grid-row`              | Item ko rows mein span karata hai    |
+    | `grid-template-areas`   | Named layout areas define karta hai  |
+    | `place-items`           | Items ko align karta hai             |
+
+    ### **4. grid-template-columns**
+
+    Columns ki width define karne ke liye use hota hai.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: 200px 300px 200px;
+    }
+    ```
+
+    Equal columns ke liye:
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    }
+    ```
+
+    **What is 1fr?**
+
+    `fr` ka matlab fractional unit hota hai. Ye available space ko proportionally divide karta hai.
+
+    Example:
+
+    ```
+    grid-template-columns: 1fr 2fr 1fr;
+    ```
+
+    Ismein columns ka ratio 1:2:1 hoga.
+
+    ### **5. Grid item ko multiple columns mein span karna**
+
+    ```
+    .item1 {
+    grid-column: span 2;
+    }
+    ```
+
+    Iska matlab item 2 columns ki space occupy karega.
+
+    Grid column span example
+
+    **Item 1 (2 Columns)**
+
+    **Item 2**
+
+    **Item 3**
+
+    **Item 4**
+
+    ### **6. Responsive CSS Grid**
+
+    Real projects mein responsive grid banane ke liye `repeat()` aur `minmax()` ka use karte hain.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+    gap: 20px;
+    }
+    ```
+
+    Yahan:
+
+    - `auto-fit` → Available space ke according columns fit karta hai.
+    - `minmax(250px, 1fr)` → Har column minimum 250px aur maximum available space le sakta hai.
+    - `1fr` → Available space distribute karta hai.
+
+    ## **Flexbox vs CSS Grid**
+
+    | Flexbox           | CSS Grid                |
+    | ----------------- | ----------------------- |
+    | One-dimensional   | Two-dimensional         |
+    | Row ya column     | Rows aur columns        |
+    | Content alignment | Complete layout control |
+    | Navbar, buttons   | Dashboard, gallery      |
+    | `display: flex`   | `display: grid`         |
+
+    **Interview Tip:** Flexbox aur Grid competitors nahi hain. Real-world projects mein dono ko combine karke use karte hain.
+
+    ## **🎯 English Interview Answer**
+
+    "CSS Grid is a two-dimensional layout system used to create layouts with rows and columns. We can control both dimensions using properties like grid-template-columns, grid-template-rows, and gap. It is useful for creating complex layouts such as dashboards, product grids, and image galleries. Unlike Flexbox, Grid handles rows and columns together."
+
+    ### **Interview Follow-up**
+
+    **1. What is the difference between CSS Grid and Flexbox?**
+
+    Flexbox is mainly one-dimensional, whereas Grid is two-dimensional and handles rows and columns together.
+
+    **2. What is the fr unit in CSS Grid?**
+
+    The fr unit represents a fraction of the available space in a grid container.
+
+    **3. What is the difference between auto-fit and auto-fill?**
+
+    - `auto-fill`: Creates as many tracks as possible, potentially leaving empty tracks.
+    - `auto-fit`: Collapses empty tracks so existing items can expand.
+
+    **4. What is grid-template-columns?**
+
+    It defines the number and size of columns in a grid container.
+
+    **5. What is grid-column: span 2?**
+
+    It makes a grid item occupy two column tracks.
+
+    ### **⭐ One-line memory trick**
+
+    **Flexbox = One Dimension | CSS Grid = Two Dimensions (Rows + Columns)**
+
+
+
+
 79. grid-template-columns?
 80. gap kya hai?
 81. flexbox vs grid difference?
