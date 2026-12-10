@@ -9454,6 +9454,131 @@ Browser automatically validation kar dega.
 
 
 75. flex-wrap?
+
+    # **flex-wrap kya hai?**
+
+    ## **Hinglish Explanation**
+
+    `flex-wrap` CSS Flexbox ki property hai. Iska use decide karne ke liye hota hai ki jab flex container mein items ke liye sufficient space nahi ho, toh items **same line mein rahenge ya next line mein shift honge**.
+
+    Simple words mein, `flex-wrap` responsive layouts banane mein help karta hai.
+
+    ```
+    .container {
+    display: flex;
+    flex-wrap: wrap;
+    }
+    ```
+
+    ### **flex-wrap ki 3 important values**
+
+    **1. nowrap (Default)**
+
+    Saare items ek hi line mein rahenge, chahe container mein space kam ho.
+
+    nowrap
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **4**
+
+    **5**
+
+    Items ek hi row mein rehte hain; zarurat par shrink ya overflow ho sakta hai.
+
+    **2. wrap**
+
+    Space kam hone par items automatically next line mein chale jaate hain.
+
+    wrap
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **4**
+
+    **5**
+
+    Available width ke according items next line mein shift hote hain.
+
+    **3. wrap-reverse**
+
+    Items next line mein wrap hote hain, lekin cross-axis ki direction reverse ho jaati hai.
+
+    wrap-reverse
+
+    **1**
+
+    **2**
+
+    **3**
+
+    **4**
+
+    **5**
+
+    Multiple rows reverse cross-axis direction mein arrange hoti hain.
+
+    ### **Practical Example**
+
+    Suppose e-commerce website mein product cards display karne hain. Desktop aur mobile screen ke according cards next row mein automatically adjust hone chahiye.
+
+    ```
+    .products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    }
+
+    .product-card {
+    flex: 1 1 250px;
+    }
+    ```
+
+    Yahan:
+
+    - `display: flex` → Flexbox enable karta hai.
+    - `flex-wrap: wrap` → Space kam hone par next row create karta hai.
+    - `gap: 20px` → Cards ke beech spacing deta hai.
+    - `flex: 1 1 250px` → Cards ka base size 250px rakhta hai aur available space ke according adjust karta hai.
+
+    ## **🎯 English Interview Answer**
+
+    "Flex-wrap is a CSS Flexbox property that controls whether flex items stay in a single line or move to the next line when there is not enough space. It has three main values: nowrap, wrap, and wrap-reverse. We commonly use flex-wrap to create responsive layouts."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of flex-wrap?**
+
+    `nowrap`.
+
+    **2. Difference between nowrap and wrap?**
+
+    - `nowrap`: Items stay in a single line.
+    - `wrap`: Items move to the next line when space is insufficient.
+
+    **3. What is wrap-reverse?**
+
+    It wraps items into multiple lines but reverses their cross-axis direction.
+
+    **4. Why do we use flex-wrap?**
+
+    To prevent items from overflowing and to create flexible, responsive layouts.
+
+    ### **⭐ One-line memory trick**
+
+    **nowrap = Single Line | wrap = Next Line | wrap-reverse = Reverse Direction**
+
+
+
+
 76. flex-grow/shrink/basis?
 77. center align kaise karte ho?
 78. CSS Grid kya hai?
