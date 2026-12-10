@@ -10224,6 +10224,145 @@ Browser automatically validation kar dega.
 
 
 80. gap kya hai?
+
+    # **gap kya hai?**
+
+    ## **Hinglish Explanation**
+
+    `gap` CSS property ka use **Flexbox aur CSS Grid layouts mein rows aur columns ke beech spacing dene** ke liye hota hai.
+
+    Simple words mein, child elements ke beech distance maintain karne ke liye `gap` use karte hain.
+
+    ```
+    .container {
+    display: flex;
+    gap: 20px;
+    }
+    ```
+
+    Isse flex items ke beech 20px ka gap aa jayega.
+
+    ### **1. gap in Flexbox**
+
+    ```
+    .container {
+    display: flex;
+    gap: 20px;
+    }
+    ```
+
+    Flexbox – 20px gap
+
+    ### **1**
+
+    ### **2**
+
+    ### **3**
+
+    ### **2. gap in CSS Grid**
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    }
+    ```
+
+    Grid mein rows aur columns dono ke beech 20px spacing hogi.
+
+    CSS Grid – 20px gap
+
+    ### **1**
+
+    ### **2**
+
+    ### **3**
+
+    ### **4**
+
+    ### **5**
+
+    ### **6**
+
+    ### **3. row-gap aur column-gap**
+
+    Agar rows aur columns ke liye alag-alag spacing chahiye, toh in properties ka use karte hain.
+
+    ```
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    row-gap: 30px;
+    column-gap: 20px;
+    }
+    ```
+
+    - `row-gap: 30px` → Rows ke beech vertical spacing.
+    - `column-gap: 20px` → Columns ke beech horizontal spacing.
+
+    ### **4. gap shorthand**
+
+    ```
+    .container {
+    gap: 30px 20px;
+    }
+    ```
+
+    Order:
+
+    ```
+    gap: row-gap column-gap;
+    ```
+
+    | Property           | Meaning                         |
+    | ------------------ | ------------------------------- |
+    | `gap: 20px`        | Rows aur columns dono mein 20px |
+    | `gap: 30px 20px`   | Row: 30px, Column: 20px         |
+    | `row-gap: 30px`    | Sirf rows ke beech              |
+    | `column-gap: 20px` | Sirf columns ke beech           |
+
+    ### **5. gap vs margin**
+
+    | gap                                           | margin                                     |
+    | --------------------------------------------- | ------------------------------------------ |
+    | Parent container par apply hota hai           | Individual element par apply hota hai      |
+    | Items ke beech spacing                        | Element ke outside spacing                 |
+    | Flexbox aur Grid mein use hota hai            | Multiple layout contexts mein use hota hai |
+    | Adjacent items ke beech gap control karta hai | Individual sides control kar sakta hai     |
+
+    **Real-world example:** Dashboard cards, product grids, navigation menus aur form fields ke beech consistent spacing maintain karne ke liye `gap` useful hai.
+
+    ## **🎯 English Interview Answer**
+
+    "Gap is a CSS property used to create spacing between items in Flexbox and Grid layouts. We can use a single gap value for both rows and columns, or use row-gap and column-gap separately. It helps maintain consistent spacing without adding margins to individual elements."
+
+    ### **Interview Follow-up**
+
+    **1. Can we use gap with Flexbox?**
+
+    Yes, gap works with both Flexbox and CSS Grid.
+
+    **2. Difference between gap and margin?**
+
+    Gap controls spacing between items through the parent container, whereas margin controls the outer spacing of individual elements.
+
+    **3. What is the difference between row-gap and column-gap?**
+
+    `row-gap` controls vertical spacing between rows, while `column-gap` controls horizontal spacing between columns.
+
+    **4. Can we use gap with inline elements?**
+
+    The CSS `gap` property is not generally applied to ordinary inline formatting. It works with layouts such as Flexbox and Grid.
+
+    ### **⭐ One-line memory trick**
+
+    **gap = Items ke beech spacing | row-gap = Vertical | column-gap = Horizontal**
+
+
+
+
 81. flexbox vs grid difference?
 82. Media queries kya hain?
 83. Mobile-first approach?
