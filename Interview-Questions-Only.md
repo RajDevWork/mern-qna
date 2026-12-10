@@ -9768,6 +9768,112 @@ Browser automatically validation kar dega.
 
 
 77. center align kaise karte ho?
+
+    # **CSS mein element ko center align kaise karte hain?**
+
+    ## **Hinglish Explanation**
+
+    CSS mein kisi element ko center align karne ke multiple ways hain. Interview mein sabse common answer **Flexbox** hai.
+
+    ### **1. Using Flexbox (Most Common)**
+
+    Agar horizontally aur vertically dono directions mein center karna hai:
+
+    ```
+    .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    }
+    ```
+
+    - `display: flex` → Flexbox enable karta hai.
+    - `justify-content: center` → Horizontal center (row direction).
+    - `align-items: center` → Vertical center (row direction).
+    - `height: 100vh` → Full viewport height.
+
+    Flexbox: Horizontal + Vertical Center
+
+    **Centered Box**
+
+    ### **2. Using CSS Grid**
+
+    Grid se bhi easily center kar sakte hain:
+
+    ```
+    .container {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    }
+    ```
+
+    `place-items: center` = `align-items: center` + `justify-items: center`.
+
+    ### **3. Using Margin Auto (Horizontal Center)**
+
+    Fixed-width block element ko horizontally center karne ke liye:
+
+    ```
+    .box {
+    width: 300px;
+    margin: 0 auto;
+    }
+    ```
+
+    ### **4. Using Position + Transform**
+
+    ```
+    .container {
+    position: relative;
+    height: 100vh;
+    }
+
+    .box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    }
+    ```
+
+    Ye element ko horizontal aur vertical dono directions mein center karta hai.
+
+    ### **Quick Comparison**
+
+    | Method               | Use                             |
+    | -------------------- | ------------------------------- |
+    | Flexbox              | Horizontal + vertical centering |
+    | Grid                 | Easy two-axis centering         |
+    | Margin auto          | Horizontal block centering      |
+    | Position + Transform | Precise positioning             |
+
+    ## **🎯 English Interview Answer**
+
+    "I usually use Flexbox to center an element horizontally and vertically. I apply display flex, justify-content center, and align-items center to the parent container. CSS Grid with place-items center is another simple approach."
+
+    ### **Interview Follow-up**
+
+    **1. How do you center a div horizontally?**
+
+    Using `margin: 0 auto` with a defined width, or Flexbox.
+
+    **2. How do you center a div vertically?**
+
+    Using Flexbox with `align-items: center`, provided the container has sufficient height.
+
+    **3. What is the difference between place-items and align-items?**
+
+    `align-items` controls alignment on the block/cross axis, while `place-items` is shorthand for `align-items` and `justify-items`.
+
+    ### **⭐ One-line memory trick**
+
+    **Flexbox Center = display: flex + justify-content: center + align-items: center.**
+
+
+
+
 78. CSS Grid kya hai?
 79. grid-template-columns?
 80. gap kya hai?
