@@ -9580,6 +9580,193 @@ Browser automatically validation kar dega.
 
 
 76. flex-grow/shrink/basis?
+
+    # **flex-grow, flex-shrink aur flex-basis kya hai?**
+
+    ## **Hinglish Explanation**
+
+    Ye teeno CSS Flexbox ki **Flex Item Properties** hain. Inka use parent container ke andar individual items ka size aur available space ke according unka behaviour control karne ke liye hota hai.
+
+    Simple words mein:
+
+    - `flex-grow` → Item kitna grow karega?
+    - `flex-shrink` → Item kitna shrink hoga?
+    - `flex-basis` → Item ka initial size kitna hoga?
+
+    ### **1. flex-grow**
+
+    `flex-grow` decide karta hai ki container mein extra space available hone par flex item kitna grow karega.
+
+    ```
+    .container {
+    display: flex;
+    }
+
+    .box1 {
+    flex-grow: 1;
+    }
+
+    .box2 {
+    flex-grow: 2;
+    }
+    ```
+
+    **Example:** Agar 300px extra space available hai:
+
+    - Box 1 ko 100px extra space milega.
+    - Box 2 ko 200px extra space milega.
+
+    flex-grow: 1 vs 2
+
+    # **1**
+
+    1 part
+
+    # **2**
+
+    2 parts
+
+    Extra available space 1:2 ratio mein distribute hota hai.
+
+    ### **2. flex-shrink**
+
+    `flex-shrink` decide karta hai ki container mein space kam hone par item kitna shrink hoga.
+
+    ```
+    .container {
+    display: flex;
+    }
+
+    .box1 {
+    flex-shrink: 1;
+    }
+
+    .box2 {
+    flex-shrink: 0;
+    }
+    ```
+
+    - `flex-shrink: 1` → Item shrink ho sakta hai.
+    - `flex-shrink: 0` → Item shrink nahi hoga.
+
+    Illustration: limited container space
+
+    **Shrink**
+
+    1
+
+    **Fixed**
+
+    0
+
+    Actual shrinking available width aur flex-basis par depend karta hai.
+
+    ### **3. flex-basis**
+
+    `flex-basis` decide karta hai ki flex item ka initial main-axis size kitna hoga, before grow/shrink distribution.
+
+    ```
+    .box {
+    flex-basis: 200px;
+    }
+    ```
+
+    Iska matlab:
+
+    - `flex-direction: row` → Initial width 200px.
+    - `flex-direction: column` → Initial height 200px.
+
+    Common values:
+
+    | Value   | Meaning                                       |
+    | ------- | --------------------------------------------- |
+    | `auto`  | Main size property se size consider karta hai |
+    | `200px` | Initial size 200px                            |
+    | `50%`   | Container ke main size ka 50%                 |
+    | `0`     | Zero flex basis                               |
+
+    ### **Practical Example: Teeno ek saath**
+
+    ```
+    .container {
+    display: flex;
+    gap: 20px;
+    }
+
+    .box1 {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+    }
+
+    .box2 {
+    flex-grow: 2;
+    flex-shrink: 1;
+    flex-basis: 200px;
+    }
+    ```
+
+    Is example mein:
+
+    - Dono items ka initial size 200px hai.
+    - Extra space mein Box 2, Box 1 se double grow karega.
+    - Space kam hone par dono shrink ho sakte hain.
+
+    ### **Important: Shorthand Property — flex**
+
+    In teeno properties ko ek hi shorthand mein likh sakte hain:
+
+    ```
+    .item {
+    flex: 1 1 200px;
+    }
+    ```
+
+    Order:
+
+    ```
+    flex: grow shrink basis;
+    ```
+
+    | Shorthand         | Meaning                      |
+    | ----------------- | ---------------------------- |
+    | `flex: 1`         | `1 1 0%`                     |
+    | `flex: 0 1 auto`  | Default behaviour            |
+    | `flex: 1 0 200px` | Grow, no shrink, 200px basis |
+
+    ## **🎯 English Interview Answer**
+
+    "Flex-grow, flex-shrink, and flex-basis are Flexbox item properties. Flex-grow controls how much an item expands when extra space is available. Flex-shrink controls how much it shrinks when space is limited. Flex-basis defines the initial size of an item along the main axis. We can also combine these properties using the flex shorthand."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of flex-grow?**
+
+    `0`. Items do not grow by default.
+
+    **2. What is the default value of flex-shrink?**
+
+    `1`. Items can shrink by default.
+
+    **3. What is the default value of flex-basis?**
+
+    `auto`.
+
+    **4. Difference between width and flex-basis?**
+
+    `width` sets the element's width, whereas `flex-basis` sets its initial size along the flex container's main axis. When both apply, flex-basis generally takes precedence for the flex item's main size.
+
+    **5. What does flex: 1 mean?**
+
+    It is shorthand for `flex: 1 1 0%` in browsers. The item can grow and shrink, starting from a zero percentage basis.
+
+    ### **⭐ One-line memory trick**
+
+    - **Grow** = Extra space mein badhna.
+    - **Shrink** = Space kam hone par chhota hona.
+    - **Basis** = Initial size.
+
+
 77. center align kaise karte ho?
 78. CSS Grid kya hai?
 79. grid-template-columns?
