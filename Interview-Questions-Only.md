@@ -10538,6 +10538,214 @@ Browser automatically validation kar dega.
 
 
 82. Media queries kya hain?
+
+    # **CSS Media Queries kya hain?**
+
+    ## **Hinglish Explanation**
+
+    CSS Media Queries ek CSS technique hai jiska use **different screen sizes aur devices ke according website ka layout responsive banane** ke liye hota hai.
+
+    Simple words mein, agar website desktop, tablet aur mobile par open hoti hai, toh Media Queries ki help se hum har screen ke according CSS change kar sakte hain.
+
+    Example:
+
+    - Desktop par 3 columns.
+    - Tablet par 2 columns.
+    - Mobile par 1 column.
+
+    ### **1. Basic Syntax**
+
+    ```
+    @media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    }
+    ```
+
+    Yahan:
+
+    - `@media` → Media Query define karta hai.
+    - `max-width: 768px` → Jab viewport width 768px ya usse kam ho.
+    - `flex-direction: column` → Items vertical direction mein arrange honge.
+
+    ### **2. Practical Example: Responsive Layout**
+
+    **Desktop:** 3 columns
+
+    **Tablet:** 2 columns
+
+    **Mobile:** 1 column
+
+    ```
+    /* Desktop - Default */
+    .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    }
+
+    /* Tablet */
+    @media (max-width: 992px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    /* Mobile */
+    @media (max-width: 576px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+    }
+    ```
+
+    **Responsive layout preview**
+
+    **Desktop**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    5
+
+    6
+
+    3 columns
+
+    **Tablet**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    5
+
+    6
+
+    2 columns
+
+    **Mobile**
+
+    1
+
+    2
+
+    3
+
+    1 column
+
+    ### **3. max-width vs min-width**
+
+    Ye interview ka important question hai.
+
+    | max-width                                                | min-width                           |
+    | -------------------------------------------------------- | ----------------------------------- |
+    | Given width se chhoti ya equal screen                    | Given width se badi ya equal screen |
+    | Mobile-first ke opposite direction mein bhi use hota hai | Mobile-first approach mein common   |
+    | `max-width: 768px`                                       | `min-width: 768px`                  |
+
+    Example:
+
+    ```
+    /* 768px ya usse kam */
+    @media (max-width: 768px) {
+    body {
+        background: lightblue;
+    }
+    }
+
+    /* 768px ya usse zyada */
+    @media (min-width: 768px) {
+    body {
+        background: lightgreen;
+    }
+    }
+    ```
+
+    ### **4. Common Breakpoints**
+
+    | Device category | Common breakpoint |
+    | --------------- | ----------------- |
+    | Mobile          | 576px             |
+    | Tablet          | 768px             |
+    | Laptop          | 992px             |
+    | Desktop         | 1200px            |
+    | Large Desktop   | 1400px            |
+
+    **Note:** Ye Bootstrap ke commonly used breakpoints hain, universal CSS rules nahi. Real projects mein content aur layout ki requirement ke according breakpoints choose karte hain.
+
+    ### **5. Mobile-First Approach**
+
+    Mobile-first ka matlab hai pehle mobile ke liye CSS likhna aur phir larger screens ke liye media queries add karna.
+
+    ```
+    /* Mobile first */
+    .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    }
+
+    /* Tablet */
+    @media (min-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    /* Desktop */
+    @media (min-width: 1200px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    }
+    ```
+
+    Ye approach modern responsive development mein kaafi common hai.
+
+    ## **🎯 English Interview Answer**
+
+    "CSS Media Queries are used to make websites responsive across different screen sizes and devices. They allow us to apply different CSS styles based on conditions like screen width, height, and orientation. For example, we can display three columns on desktop, two on tablets, and one column on mobile devices."
+
+    ### **Interview Follow-up**
+
+    **1. What is the purpose of Media Queries?**
+
+    To make websites responsive for different screen sizes and devices.
+
+    **2. Difference between max-width and min-width?**
+
+    - `max-width`: Applies styles when viewport width is less than or equal to the specified value.
+    - `min-width`: Applies styles when viewport width is greater than or equal to the specified value.
+
+    **3. What is Mobile-First Design?**
+
+    It means designing and writing CSS for mobile screens first, then adding styles for larger screens.
+
+    **4. What is the difference between responsive and adaptive design?**
+
+    - Responsive: Layout fluidly adjusts to available screen space.
+    - Adaptive: Uses predefined layouts for specific screen sizes or device categories.
+
+    **5. Can we write multiple Media Queries?**
+
+    Yes. We can write multiple Media Queries to handle different screen sizes and conditions.
+
+    ### **⭐ One-line memory trick**
+
+    **Media Queries = Different Screen Sizes + Different CSS = Responsive Website.**
+
+
+
 83. Mobile-first approach?
 84. breakpoints kya hote hain?
 85. viewport kya hai?
