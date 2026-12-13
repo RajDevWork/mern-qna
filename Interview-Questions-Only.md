@@ -10901,6 +10901,160 @@ Browser automatically validation kar dega.
 
 
 84. breakpoints kya hote hain?
+
+    # **CSS Breakpoints kya hote hain?**
+
+    ## **Hinglish Explanation**
+
+    Breakpoints responsive web design mein **specific screen widths** hote hain, jahan website ka layout ya CSS styling change hoti hai.
+
+    Simple words mein, jab user website ko mobile, tablet, laptop ya desktop par open karta hai, toh screen width ke according layout change karne ke liye breakpoints use karte hain.
+
+    Example:
+
+    - Mobile: 1 column
+    - Tablet: 2 columns
+    - Desktop: 3 columns
+
+    ### **1. Breakpoints ka practical example**
+
+    ```
+    /* Mobile - Default */
+    .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    }
+
+    /* Tablet */
+    @media (min-width: 768px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    /* Desktop */
+    @media (min-width: 1200px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    }
+    ```
+
+    Yahan:
+
+    - Below 768px → 1 column.
+    - 768px to 1199px → 2 columns.
+    - 1200px and above → 3 columns.
+
+    ### **2. Common CSS Breakpoints**
+
+    Ye Bootstrap ke commonly used breakpoints hain:
+
+    | Device                | Breakpoint  |
+    | --------------------- | ----------- |
+    | Extra Small (Mobile)  | Below 576px |
+    | Small (Mobile)        | 576px       |
+    | Medium (Tablet)       | 768px       |
+    | Large (Laptop)        | 992px       |
+    | Extra Large (Desktop) | 1200px      |
+    | Extra Extra Large     | 1400px      |
+
+    **Important:** Ye fixed universal rules nahi hain. Actual project mein breakpoint content aur layout ke according decide karte hain.
+
+    ### **3. Breakpoints ka visual example**
+
+    ## **Responsive layout**
+
+    **Mobile**
+
+    1
+
+    2
+
+    3
+
+    1 column
+
+    **Tablet**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    2 columns
+
+    **Desktop**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    5
+
+    6
+
+    3 columns
+
+    ### **4. Breakpoints kaise decide karte hain?**
+
+    Professional development mein sirf device names ke according breakpoints decide nahi karte.
+
+    Generally:
+
+    1. Pehle mobile layout design karte hain.
+    2. Screen width increase karte hain.
+    3. Jahan content uncomfortable ya layout broken hone lage, wahan breakpoint add karte hain.
+    4. Tablet aur desktop ke liye layout adjust karte hain.
+
+    ### **5. Breakpoints vs Media Queries**
+
+    | Breakpoints                  | Media Queries                          |
+    | ---------------------------- | -------------------------------------- |
+    | Specific screen width values | CSS conditions define karti hain       |
+    | Example: 768px               | Example: `@media (min-width: 768px)`   |
+    | Layout change point          | Layout change apply karne ka mechanism |
+
+    ## **🎯 English Interview Answer**
+
+    "Breakpoints are specific screen widths where we change the website layout or styling to make it responsive. We use CSS Media Queries to define these breakpoints. For example, we can display three columns on desktop, two on tablets, and one on mobile. In real projects, we choose breakpoints based on the content and layout requirements."
+
+    ### **Interview Follow-up**
+
+    **1. What are common breakpoints in responsive design?**
+
+    Common values are 576px, 768px, 992px, 1200px and 1400px.
+
+    **2. Are breakpoints fixed for every project?**
+
+    No. We choose breakpoints based on the design and content requirements.
+
+    **3. Which CSS feature is used to implement breakpoints?**
+
+    CSS Media Queries.
+
+    **4. What is the difference between min-width and max-width breakpoints?**
+
+    - `min-width`: Applies styles at or above a specified width.
+    - `max-width`: Applies styles at or below a specified width.
+
+    **5. What is a Mobile-First breakpoint strategy?**
+
+    We write default styles for mobile and use `min-width` Media Queries for larger screens.
+
+    ### **⭐ One-line memory trick**
+
+    **Breakpoint = Screen width jahan website ka layout change hota hai.**
+
+
+
 85. viewport kya hai?
 86. rem vs em vs px?
 87. Colors define kaise karte ho?
