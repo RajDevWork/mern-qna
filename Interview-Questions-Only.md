@@ -10747,6 +10747,159 @@ Browser automatically validation kar dega.
 
 
 83. Mobile-first approach?
+
+    # **Mobile-First Approach kya hai?**
+
+    ## **Hinglish Explanation**
+
+    Mobile-First Approach ek responsive web design strategy hai jisme hum **sabse pehle mobile screen ke liye CSS aur layout design karte hain**, uske baad tablet, laptop aur desktop screens ke liye additional styles add karte hain.
+
+    Simple words mein:
+
+    1. Pehle mobile design.
+    2. Phir tablet design.
+    3. Finally desktop design.
+
+    Is approach mein hum generally `min-width` Media Queries ka use karte hain.
+
+    ### **1. Practical Example**
+
+    Suppose ek product listing page banana hai.
+
+    - Mobile: 1 column
+    - Tablet: 2 columns
+    - Desktop: 3 columns
+
+    **Step 1: Mobile CSS (Default)**
+
+    ```
+    .products {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    }
+    ```
+
+    **Step 2: Tablet CSS**
+
+    ```
+    @media (min-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+    ```
+
+    **Step 3: Desktop CSS**
+
+    ```
+    @media (min-width: 1200px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    }
+    ```
+
+    ### **2. Visual Example**
+
+    **Mobile**
+
+    1
+
+    2
+
+    3
+
+    1 column
+
+    **Tablet**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    2 columns
+
+    **Desktop**
+
+    1
+
+    2
+
+    3
+
+    4
+
+    5
+
+    6
+
+    3 columns
+
+    ### **3. Mobile-First vs Desktop-First**
+
+    | Mobile-First                               | Desktop-First                                          |
+    | ------------------------------------------ | ------------------------------------------------------ |
+    | Mobile se start karte hain                 | Desktop se start karte hain                            |
+    | `min-width` commonly use hota hai          | `max-width` commonly use hota hai                      |
+    | Simple layout se complex layout ki taraf   | Complex layout se simplified layout ki taraf           |
+    | Mobile performance aur usability par focus | Desktop layout ko smaller screens par adapt karte hain |
+
+    ### **4. Why Mobile-First Approach?**
+
+    Iske kuch important benefits hain:
+
+    1. Mobile users ke experience par pehle focus hota hai.
+    2. CSS comparatively clean aur maintainable ho sakti hai.
+    3. Small screens par unnecessary layout complexity avoid hoti hai.
+    4. Responsive design implement karna easier hota hai.
+    5. Content prioritization better hoti hai.
+
+    ### **5. Important: Viewport Meta Tag**
+
+    Responsive website banate waqt HTML mein viewport meta tag hona chahiye.
+
+    ```
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+    />
+    ```
+
+    Ye browser ko device ki actual viewport width ke according page render karne mein help karta hai.
+
+    ## **🎯 English Interview Answer**
+
+    "Mobile-First is a responsive design approach where we design and develop the website for mobile screens first, and then adapt it for larger screens like tablets and desktops. We commonly use min-width media queries for this approach. It helps us prioritize mobile users and create clean, maintainable responsive layouts."
+
+    ### **Interview Follow-up**
+
+    **1. Which media query is commonly used in Mobile-First Design?**
+
+    `min-width`.
+
+    **2. What is the difference between Mobile-First and Desktop-First?**
+
+    Mobile-First starts with small screens and expands to larger screens, whereas Desktop-First starts with large screens and adapts to smaller screens.
+
+    **3. Is Mobile-First mandatory?**
+
+    No. It is a recommended strategy, but the choice depends on the project and target users.
+
+    **4. Why do we use viewport meta tag?**
+
+    It helps browsers render pages according to the device's actual viewport width.
+
+    ### **⭐ One-line memory trick**
+
+    **Mobile-First = Small Screen First → Tablet → Desktop.**
+
+
+
 84. breakpoints kya hote hain?
 85. viewport kya hai?
 86. rem vs em vs px?
