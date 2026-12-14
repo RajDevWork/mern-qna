@@ -11190,6 +11190,192 @@ Browser automatically validation kar dega.
 
 
 86. rem vs em vs px?
+
+    # **CSS mein px vs em vs rem kya difference hai?**
+
+    ## **Hinglish Explanation**
+
+    `px`, `em` aur `rem` CSS units hain. Inka use elements ki width, height, font-size, margin, padding aur spacing define karne ke liye hota hai.
+
+    Main difference inke size calculate karne ke tareeke mein hai.
+
+    - **px:** Fixed CSS unit.
+    - **em:** Parent ya current element ke inherited/computed font-size ke relative.
+    - **rem:** Root (`html`) element ke font-size ke relative.
+
+    ### **1. px (Pixels)**
+
+    `px` ek CSS absolute-length unit hai. Iska size parent ke font-size par depend nahi karta.
+
+    ```
+    .box {
+    width: 200px;
+    font-size: 16px;
+    padding: 20px;
+    }
+    ```
+
+    Yahan:
+
+    - Width = 200px
+    - Font size = 16px
+    - Padding = 20px
+
+    **Use case:** Borders, precise dimensions aur fixed spacing.
+
+    ### **2. em**
+
+    `em` font-size ke relative size calculate karta hai.
+
+    ```
+    .parent {
+    font-size: 20px;
+    }
+
+    .child {
+    font-size: 2em;
+    padding: 1em;
+    }
+    ```
+
+    Calculation:
+
+    - Parent font-size = 20px
+    - Child font-size = 2 × 20 = 40px
+    - Child padding = 1 × child ka computed font-size = 40px
+
+    em example
+
+    Parent: 20px
+
+    # **40px**
+
+    Child font-size: 2em
+
+    **Important:** `em` ki calculation property aur context par depend karti hai. `font-size` mein em parent ke computed font-size se calculate hota hai, jabki padding/margin mein em current element ke computed font-size se.
+
+    ### **3. rem (Root EM)**
+
+    `rem` ka full form Root EM hai.
+
+    Ye hamesha root HTML element (`html`) ke font-size ke according calculate hota hai.
+
+    ```
+    html {
+    font-size: 16px;
+    }
+
+    .parent {
+    font-size: 20px;
+    }
+
+    .child {
+    font-size: 2rem;
+    padding: 1rem;
+    }
+    ```
+
+    Calculation:
+
+    - Root font-size = 16px
+    - Child font-size = 2 × 16 = 32px
+    - Child padding = 1 × 16 = 16px
+
+    **Important:** Parent ka 20px font-size rem calculation ko affect nahi karega.
+
+    rem example
+
+    Root: 16px | Parent: 20px
+
+    # **32px**
+
+    Child font-size: 2rem
+
+    ### **4. Quick Comparison Table**
+
+    Assume root font-size 16px aur parent font-size 20px hai.
+
+    | CSS Unit | Calculation                         | Result |
+    | -------- | ----------------------------------- | ------ |
+    | `16px`   | Fixed                               | 16px   |
+    | `1em`    | 1 × parent 20px (font-size context) | 20px   |
+    | `2em`    | 2 × parent 20px                     | 40px   |
+    | `1rem`   | 1 × root 16px                       | 16px   |
+    | `2rem`   | 2 × root 16px                       | 32px   |
+
+    ### **5. Practical Example: Responsive Typography**
+
+    ```
+    html {
+    font-size: 16px;
+    }
+
+    .heading {
+    font-size: 2rem;
+    }
+
+    .description {
+    font-size: 1rem;
+    }
+
+    .card {
+    padding: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+    html {
+        font-size: 18px;
+    }
+    }
+    ```
+
+    Yahan root font-size change hone par rem-based typography aur spacing bhi proportionally change ho sakti hai.
+
+    ### **6. When to use px, em and rem?**
+
+    | Unit | Recommended Use                                  |
+    | ---- | ------------------------------------------------ |
+    | px   | Borders, precise dimensions                      |
+    | em   | Component-relative spacing, nested components    |
+    | rem  | Typography, consistent spacing, scalable layouts |
+
+    **Professional Tip:** Modern projects mein typography aur consistent spacing ke liye `rem` commonly use hota hai. Component ke internal sizing ke liye `em` useful ho sakta hai.
+
+    ## **🎯 English Interview Answer**
+
+    "PX, EM, and REM are CSS units used for sizing elements. PX is a fixed CSS unit. EM is relative to the computed font size of the parent for font-size, while REM is always relative to the root HTML font size. I commonly use REM for consistent typography and spacing, EM for component-relative sizing, and PX for precise dimensions."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default root font-size in browsers?**
+
+    Usually 16px, unless it is changed by CSS or browser settings.
+
+    **2. Does rem depend on the parent element?**
+
+    No. REM depends on the root HTML element's computed font-size.
+
+    **3. Does em cause nested scaling?**
+
+    It can. Nested elements using em for font-size may multiply their font sizes based on their respective parents.
+
+    **4. Which is better, em or rem?**
+
+    Neither is universally better. REM is useful for consistent root-relative sizing, while EM is useful for component-relative sizing.
+
+    **5. If root font-size is 16px, what is 2rem?**
+
+    2 × 16 = 32px.
+
+    ### **⭐ One-line memory trick**
+
+    - **px** = Fixed size.
+    - **em** = Parent-relative (for font-size).
+    - **rem** = Root-relative.
+
+
+
+
 87. Colors define kaise karte ho?
 88. Background properties?
 89. Font properties?
