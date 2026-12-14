@@ -11056,9 +11056,6 @@ Browser automatically validation kar dega.
 
 
 85. viewport kya hai?
-
-    # **Viewport kya hai?**
-
     ## **Hinglish Explanation**
 
     Viewport browser ka **visible area** hota hai, jisme user website ka content dekhta hai.
@@ -11190,8 +11187,6 @@ Browser automatically validation kar dega.
 
 
 86. rem vs em vs px?
-
-    # **CSS mein px vs em vs rem kya difference hai?**
 
     ## **Hinglish Explanation**
 
@@ -11377,6 +11372,176 @@ Browser automatically validation kar dega.
 
 
 87. Colors define kaise karte ho?
+
+    ## **Hinglish Explanation**
+
+    CSS mein colors define karne ke multiple methods hote hain. Inka use text, background, border, shadow aur other UI elements ko color dene ke liye karte hain.
+
+    CSS mein mainly **5 common color formats** use hote hain:
+
+    ### **1. Color Names**
+
+    Direct color name use kar sakte hain.
+
+    ```
+    h1 {
+    color: red;
+    }
+
+    p {
+    color: blue;
+    }
+
+    .box {
+    background-color: yellow;
+    }
+    ```
+
+    Examples: `red`, `blue`, `green`, `black`, `white`, `tomato`.
+
+    ### **2. HEX Color**
+
+    HEX ka full form Hexadecimal hai. Ismein `#` ke saath 6 hexadecimal characters use hote hain.
+
+    ```
+    .heading {
+    color: #ff0000;
+    }
+
+    .box {
+    background-color: #0000ff;
+    }
+    ```
+
+    Format:
+
+    ```
+    #RRGGBB
+    ```
+
+    - `RR` = Red
+    - `GG` = Green
+    - `BB` = Blue
+
+    Examples:
+
+    | HEX       | Color |
+    | --------- | ----- |
+    | `#FF0000` | Red   |
+    | `#00FF00` | Green |
+    | `#0000FF` | Blue  |
+    | `#000000` | Black |
+    | `#FFFFFF` | White |
+
+    ### **3. RGB Color**
+
+    RGB ka full form Red, Green, Blue hai.
+
+    Ismein har color ki value 0 se 255 ke beech hoti hai.
+
+    ```
+    .box {
+    background-color: rgb(255, 0, 0);
+    }
+    ```
+
+    - Red = 255
+    - Green = 0
+    - Blue = 0
+
+    Output: Red color.
+
+    ### **4. RGBA Color**
+
+    RGBA mein RGB ke saath Alpha channel bhi hota hai, jo transparency control karta hai.
+
+    ```
+    .box {
+    background-color: rgba(255, 0, 0, 0.5);
+    }
+    ```
+
+    Alpha value:
+
+    - `0` = Completely transparent
+    - `0.5` = 50% transparent
+    - `1` = Fully opaque
+
+    ### **5. HSL Color**
+
+    HSL ka full form hai:
+
+    - H = Hue (Color type)
+    - S = Saturation (Color intensity)
+    - L = Lightness (Brightness)
+
+    ```
+    .box {
+    background-color: hsl(0, 100%, 50%);
+    }
+    ```
+
+    Ye red color represent karta hai.
+
+    Transparency ke liye HSLA ya modern HSL alpha syntax bhi use kar sakte hain.
+
+    ### **Quick Comparison**
+
+    | Format     | Example                |
+    | ---------- | ---------------------- |
+    | Color Name | `red`                  |
+    | HEX        | `#FF0000`              |
+    | RGB        | `rgb(255, 0, 0)`       |
+    | RGBA       | `rgba(255, 0, 0, 0.5)` |
+    | HSL        | `hsl(0, 100%, 50%)`    |
+
+    ### **6. Practical Example**
+
+    ```
+    .card {
+    color: #ffffff;
+    background-color: rgb(40, 120, 200);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .button {
+    background-color: hsl(210, 70%, 45%);
+    }
+    ```
+
+    ## **🎯 English Interview Answer**
+
+    "In CSS, we can define colors using different formats like color names, HEX, RGB, RGBA, and HSL. HEX is commonly used in web development, while RGB and RGBA are useful when we need to control color values and transparency. HSL allows us to control hue, saturation, and lightness."
+
+    ### **Interview Follow-up**
+
+    **1. What is the difference between RGB and RGBA?**
+
+    RGB defines red, green, and blue values, whereas RGBA also includes an alpha channel for transparency.
+
+    **2. What is the difference between HEX and RGB?**
+
+    Both represent colors. HEX uses hexadecimal notation, while RGB uses numeric values from 0 to 255 for each color channel.
+
+    **3. What is the alpha channel?**
+
+    It controls the opacity or transparency of a color.
+
+    **4. What is HSL?**
+
+    HSL stands for Hue, Saturation, and Lightness.
+
+    **5. Which color format do you commonly use?**
+
+    "I commonly use HEX for standard colors and RGBA when I need transparency."
+
+    ### **⭐ One-line memory trick**
+
+    **CSS Colors = Name | HEX | RGB | RGBA | HSL**
+
+
+
+
 88. Background properties?
 89. Font properties?
 90. Line-height kya hai?
