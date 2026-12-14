@@ -11056,6 +11056,139 @@ Browser automatically validation kar dega.
 
 
 85. viewport kya hai?
+
+    # **Viewport kya hai?**
+
+    ## **Hinglish Explanation**
+
+    Viewport browser ka **visible area** hota hai, jisme user website ka content dekhta hai.
+
+    Simple words mein, browser window ke andar jitna webpage area currently visible hai, use viewport kehte hain.
+
+    Example:
+
+    - Mobile par viewport chhota hota hai.
+    - Tablet par viewport comparatively bada hota hai.
+    - Desktop par viewport generally aur bada hota hai.
+
+    **Important:** Viewport aur screen size same nahi hote. Browser window, zoom level aur mobile browser UI ki wajah se viewport dimensions change ho sakte hain.
+
+    ### **1. Viewport ka visual example**
+
+    **Mobile**
+
+    Small visible area
+
+    **Tablet**
+
+    Medium visible area
+
+    **Desktop**
+
+    Large visible area
+
+    Conceptual illustration of different viewport sizes.
+
+    ### **2. Viewport Meta Tag kya hai?**
+
+    Responsive website banate waqt HTML ke head section mein viewport meta tag use karte hain.
+
+    ```
+    <head>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+    </head>
+    ```
+
+    Iska meaning:
+
+    | Attribute            | Meaning                                                             |
+    | -------------------- | ------------------------------------------------------------------- |
+    | `width=device-width` | Viewport width ko device ki layout width ke according set karta hai |
+    | `initial-scale=1.0`  | Initial zoom level 100% rakhta hai                                  |
+
+    **Agar viewport meta tag nahi lagate toh kya hoga?**
+
+    Mobile browsers kuch situations mein page ko wider virtual layout viewport par render kar sakte hain, jisse website desktop-style layout mein chhoti dikh sakti hai.
+
+    ### **3. Viewport Units**
+
+    CSS mein viewport ke according dimensions set karne ke liye units available hain.
+
+    | Unit  | Meaning                       |
+    | ----- | ----------------------------- |
+    | `vw`  | Viewport width ka 1%          |
+    | `vh`  | Viewport height ka 1%         |
+    | `dvh` | Dynamic viewport height ka 1% |
+    | `svh` | Small viewport height ka 1%   |
+    | `lvh` | Large viewport height ka 1%   |
+
+    Example:
+
+    ```
+    .hero {
+    width: 100vw;
+    min-height: 100vh;
+    }
+    ```
+
+    Modern mobile layouts mein `100dvh` bhi useful hai:
+
+    ```
+    .hero {
+    min-height: 100dvh;
+    }
+    ```
+
+    ### **4. Viewport vs Screen Size**
+
+    | Viewport                              | Screen Size                          |
+    | ------------------------------------- | ------------------------------------ |
+    | Browser ka visible webpage area       | Physical display area                |
+    | Browser window se affect hota hai     | Device display dimensions se related |
+    | CSS responsive layouts mein important | Device specifications mein important |
+
+    ### **5. JavaScript se Viewport Size kaise check karte hain?**
+
+    ```
+    console.log(window.innerWidth);
+    console.log(window.innerHeight);
+    ```
+
+    - `window.innerWidth` → Viewport ki width.
+    - `window.innerHeight` → Viewport ki height.
+
+    ## **🎯 English Interview Answer**
+
+    "Viewport is the visible area of a web page inside the browser window. It is important for responsive web design because different devices have different viewport sizes. We use the viewport meta tag to make websites render properly on mobile devices. We can also use CSS units like vw, vh, and dvh based on the viewport dimensions."
+
+    ### **Interview Follow-up**
+
+    **1. What is the purpose of the viewport meta tag?**
+
+    It helps the browser set the layout viewport according to the device width and initial zoom level.
+
+    **2. What is the difference between 100vh and 100vw?**
+
+    - `100vh` = 100% of the viewport height.
+    - `100vw` = 100% of the viewport width.
+
+    **3. What is window\.innerWidth?**
+
+    It returns the browser's viewport width in CSS pixels, including the vertical scrollbar area where applicable.
+
+    **4. What is the difference between viewport and screen?**
+
+    Viewport is the visible browser content area, whereas screen refers to the device's display dimensions.
+
+    ### **⭐ One-line memory trick**
+
+    **Viewport = Browser mein webpage ka visible area.**
+
+
+
 86. rem vs em vs px?
 87. Colors define kaise karte ho?
 88. Background properties?
