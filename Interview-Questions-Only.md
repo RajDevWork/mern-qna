@@ -11543,6 +11543,258 @@ Browser automatically validation kar dega.
 
 
 88. Background properties?
+
+    ## **Hinglish Explanation**
+
+    CSS Background Properties ka use kisi HTML element ke background ka color, image, position, size, repeat aur scrolling behaviour control karne ke liye hota hai.
+
+    Simple words mein, kisi div, section ya complete webpage ke background ko customize karne ke liye background properties use karte hain.
+
+    ### **1. background-color**
+
+    Element ka background color set karta hai.
+
+    ```
+    .box {
+    background-color: lightblue;
+    }
+    ```
+
+    **Light Blue Background**
+
+    ### **2. background-image**
+
+    Element ke background mein image set karta hai.
+
+    ```
+    .hero {
+    background-image: url("background.jpg");
+    }
+    ```
+
+    [Beautiful sunrise in mountains with white fog below panorama](https://images.openai.com/static-rsc-4/yeIWAHTw_Cg-iE3KASoBrr5cZUmK_EL54UbNiiuCoT7Mi5V6XyG-X6OG4-Y0fsgkchHnRQtH7CArY8Jh-HCFJPN8JwGFW6JeucvMOw_rbsSXMhNKc6ET6npf_tz_cEFO8XRQSutlk28GMcHVxCCcGFC5rHCbvHd_kGagiHjGU2QaIkivfJGVv3nyKpejXS4C?purpose=inline)
+
+    Example: Background image
+
+    ### **3. background-repeat**
+
+    Background image repeat hogi ya nahi, ye control karta hai.
+
+    ```
+    .box {
+    background-image: url("pattern.png");
+    background-repeat: no-repeat;
+    }
+    ```
+
+    Important values:
+
+    | Value       | Meaning                     |
+    | ----------- | --------------------------- |
+    | `repeat`    | Image repeat hogi (default) |
+    | `no-repeat` | Repeat nahi hogi            |
+    | `repeat-x`  | Horizontally repeat         |
+    | `repeat-y`  | Vertically repeat           |
+    | `space`     | Images ke beech space       |
+    | `round`     | Image resize karke fit      |
+
+    ### **4. background-position**
+
+    Background image ki position set karta hai.
+
+    ```
+    .hero {
+    background-image: url("background.jpg");
+    background-position: center;
+    }
+    ```
+
+    Common values:
+
+    - `center`
+    - `top`
+    - `bottom`
+    - `left`
+    - `right`
+    - `top right`
+    - `50% 50%`
+
+    ### **5. background-size**
+
+    Background image ka size control karta hai.
+
+    ```
+    .hero {
+    background-image: url("background.jpg");
+    background-size: cover;
+    }
+    ```
+
+    Important values:
+
+    | Value     | Meaning                                                       |
+    | --------- | ------------------------------------------------------------- |
+    | `cover`   | Container ko completely cover karegi, image crop ho sakti hai |
+    | `contain` | Complete image visible rahegi, empty space ho sakta hai       |
+    | `auto`    | Original/intrinsic sizing behaviour                           |
+
+    **Cover vs Contain**
+
+    [4K Ultra HD USA Lake Reflection: Nature’s Majestic Panorama | 6144x3072 | Wallpaper Abyss](https://images.openai.com/static-rsc-4/uBe6KniWb5D9RTrd8fXEY7K5gXor8lCp0ny0B3_u-6LqyE6tqwPMc74Vi_Rj1Q1_IKRALKTyjUAgHOCiTAfF01vI7_Ytt3nTRwfQuKqtY4tpbXmw1uZjtYFqVwAiQefIb2eX3Lt5PPkdpdqihD7WG_IvpBQcXkQDYAh_KsFJ27g?purpose=inline)
+
+    **cover**
+
+    Area fill, cropping possible.
+
+    [Panoholics - How To Photograph Panoramas - Fototripper](https://images.openai.com/static-rsc-4/ggx_VmnNan26zw4irN_V52vLIIBtlW4lJUzZ4LYYPemspo8BvkEv6-SPfbSXKmBUzy3jS9gZeOJjL9DgcSj8hcSPVLBicCYN_fClTD3VJCgxVLFhGhCa78INSxuc0IWgx-NeNwHP9Qm1IYmSO0pW-B1ooIRHUudSBl8lwPzGoTg?purpose=inline)
+
+    **contain**
+
+    Complete image visible, empty space possible.
+
+    ### **6. background-attachment**
+
+    Background image scroll karegi ya fixed rahegi, ye control karta hai.
+
+    ```
+    .hero {
+    background-image: url("background.jpg");
+    background-attachment: fixed;
+    }
+    ```
+
+    Values:
+
+    - `scroll` – Default, background element/page ke saath scroll karti hai.
+    - `fixed` – Viewport ke relative fixed rehti hai.
+    - `local` – Element ke content ke saath scroll karti hai.
+
+    ### **7. background-clip**
+
+    Background kis area tak paint hoga, ye define karta hai.
+
+    ```
+    .box {
+    background-color: lightblue;
+    background-clip: content-box;
+    }
+    ```
+
+    Values:
+
+    - `border-box`
+    - `padding-box`
+    - `content-box`
+    - `text`
+
+    ### **8. background-origin**
+
+    Background image ki positioning kis box se calculate hogi, ye define karta hai.
+
+    ```
+    .box {
+    background-image: url("background.jpg");
+    background-origin: content-box;
+    }
+    ```
+
+    Values: `border-box`, `padding-box`, `content-box`.
+
+    ### **9. background shorthand property**
+
+    Multiple background properties ko ek hi declaration mein define kar sakte hain.
+
+    ```
+    .hero {
+    background:
+        #222
+        url("background.jpg")
+        no-repeat
+        center / cover
+        fixed;
+    }
+    ```
+
+    Ismein:
+
+    - Background color
+    - Background image
+    - Repeat
+    - Position
+    - Size
+    - Attachment
+
+    sab ek declaration mein define kiye gaye hain.
+
+    ### **10. Practical Real-World Example**
+
+    Hero section mein background image ke upar dark overlay aur readable text:
+
+    ```
+    .hero {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+        ),
+        url("hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    }
+    ```
+
+    ## **🎯 English Interview Answer**
+
+    "CSS background properties are used to control the background appearance of an element. We can set background color, image, position, size, repeat, and attachment. We can also use the background shorthand property to combine multiple background settings into a single declaration."
+
+    ### **Interview Follow-up**
+
+    **1. What is the difference between background-size: cover and contain?**
+
+    - `cover`: Fills the complete container, but some image parts may be cropped.
+    - `contain`: Displays the complete image, but empty space may remain.
+
+    **2. Difference between background-image and img tag?**
+
+    - `background-image`: Used for decorative backgrounds.
+    - `img`: Used for actual content images that need meaningful alternative text and semantic representation.
+
+    **3. What is background-repeat: no-repeat?**
+
+    It prevents the background image from repeating.
+
+    **4. Difference between background-position and background-origin?**
+
+    - `background-position`: Controls image placement.
+    - `background-origin`: Defines the box from which image positioning is calculated.
+
+    **5. Can we apply multiple background images?**
+
+    Yes. We can separate multiple background layers using commas.
+
+    ```
+    .box {
+    background-image:
+        url("image1.png"),
+        url("image2.jpg");
+    }
+    ```
+
+    ### **⭐ One-line memory trick**
+
+    **Background = Color + Image + Repeat + Position + Size + Attachment.**
+
+
+
 89. Font properties?
 90. Line-height kya hai?
 91. text-align vs vertical-align?
