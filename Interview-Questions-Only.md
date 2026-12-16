@@ -11796,6 +11796,238 @@ Browser automatically validation kar dega.
 
 
 89. Font properties?
+
+    ## **Hinglish Explanation**
+
+    CSS Font Properties ka use webpage ke text ka **font style, size, weight, family aur appearance** control karne ke liye hota hai.
+
+    Simple words mein, website par text kaisa dikhega — bold, normal, italic, small ya large — ye sab font properties se control karte hain.
+
+    ### **1. font-family**
+
+    Text ke liye font type define karta hai.
+
+    ```
+    .heading {
+    font-family: Arial, sans-serif;
+    }
+    ```
+
+    Common font families:
+
+    - Arial
+    - Roboto
+    - Poppins
+    - Open Sans
+    - Times New Roman
+    - Georgia
+
+    **Generic font families:**
+
+    | Family       | Meaning                            |
+    | ------------ | ---------------------------------- |
+    | `serif`      | Letters ke edges par small strokes |
+    | `sans-serif` | Clean letters, without strokes     |
+    | `monospace`  | Equal-width characters             |
+    | `cursive`    | Handwriting-style fonts            |
+    | `fantasy`    | Decorative fonts                   |
+
+    ### **2. font-size**
+
+    Text ka size define karta hai.
+
+    ```
+    .heading {
+    font-size: 32px;
+    }
+
+    .paragraph {
+    font-size: 16px;
+    }
+    ```
+
+    Common units: `px`, `em`, `rem`, `%`.
+
+    ### **3. font-weight**
+
+    Text ki thickness ya boldness control karta hai.
+
+    ```
+    .heading {
+    font-weight: 700;
+    }
+    ```
+
+    | Value | Meaning            |
+    | ----- | ------------------ |
+    | `100` | Thin               |
+    | `300` | Light              |
+    | `400` | Normal             |
+    | `500` | Medium             |
+    | `600` | Semi-bold          |
+    | `700` | Bold               |
+    | `900` | Black / Extra bold |
+
+    Note: Har font family mein saare weights available nahi hote.
+
+    ### **4. font-style**
+
+    Text ko normal, italic ya oblique style mein display karta hai.
+
+    ```
+    p {
+    font-style: italic;
+    }
+    ```
+
+    Values:
+
+    - `normal`
+    - `italic`
+    - `oblique`
+
+    ### **5. font-variant**
+
+    Text ko special typographic variation mein display karta hai.
+
+    ```
+    .heading {
+    font-variant: small-caps;
+    }
+    ```
+
+    `small-caps` mein lowercase letters small capital letters ki tarah appear hote hain.
+
+    ### **6. line-height**
+
+    Text ki lines ke beech vertical spacing control karta hai.
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 1.6;
+    }
+    ```
+
+    Agar font-size 16px hai, toh line-height approximately 25.6px hogi.
+
+    ### **7. letter-spacing**
+
+    Characters ke beech horizontal spacing control karta hai.
+
+    ```
+    .heading {
+    letter-spacing: 2px;
+    }
+    ```
+
+    ### **8. word-spacing**
+
+    Words ke beech spacing control karta hai.
+
+    ```
+    p {
+    word-spacing: 5px;
+    }
+    ```
+
+    ### **9. text-transform**
+
+    Text ka capitalization change karta hai.
+
+    ```
+    .uppercase {
+    text-transform: uppercase;
+    }
+
+    .lowercase {
+    text-transform: lowercase;
+    }
+
+    .capitalize {
+    text-transform: capitalize;
+    }
+    ```
+
+    ### **10. Practical Example**
+
+    ```
+    .heading {
+    font-family: "Roboto", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    }
+
+    .description {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    word-spacing: 2px;
+    }
+    ```
+
+    ### **11. Font Shorthand Property**
+
+    Multiple font properties ko ek hi declaration mein define kar sakte hain.
+
+    ```
+    .heading {
+    font: italic 700 24px/1.5 Arial, sans-serif;
+    }
+    ```
+
+    Order:
+
+    `font: style weight size/line-height family;`
+
+    **Important:** Shorthand mein `font-size` aur `font-family` required hote hain. Kuch omitted font sub-properties apni initial values par reset ho sakti hain.
+
+    ## **🎯 English Interview Answer**
+
+    "CSS font properties are used to control the appearance of text on a webpage. Important properties include font-family, font-size, font-weight, and font-style. We can also control line spacing using line-height and character spacing using letter-spacing. These properties help create readable and consistent typography."
+
+    ### **Interview Follow-up**
+
+    **1. What is the difference between font-weight 400 and 700?**
+
+    - `400` represents normal text.
+    - `700` represents bold text.
+
+    **2. What is the difference between font-family and font-size?**
+
+    - `font-family` defines the typeface.
+    - `font-size` defines the size of the text.
+
+    **3. What is line-height?**
+
+    It controls the height of a line box and affects the vertical spacing between lines of text.
+
+    **4. Difference between letter-spacing and word-spacing?**
+
+    - `letter-spacing` controls spacing between characters.
+    - `word-spacing` controls spacing between words.
+
+    **5. What is a fallback font?**
+
+    A fallback font is an alternative font used when the preferred font is unavailable.
+
+    ```
+    body {
+    font-family: "Roboto", Arial, sans-serif;
+    }
+    ```
+
+    ### **⭐ One-line memory trick**
+
+    **Font Properties = Family + Size + Weight + Style + Line Height + Spacing.**
+
+
+
+
 90. Line-height kya hai?
 91. text-align vs vertical-align?
 92. Z-index kya hai?
