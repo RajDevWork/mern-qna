@@ -12187,6 +12187,165 @@ Browser automatically validation kar dega.
 
 
 91. text-align vs vertical-align?
+
+
+    ## **Hinglish Explanation**
+
+    `text-align` aur `vertical-align` dono CSS properties hain, lekin inka purpose different hai.
+
+    - **text-align:** Text ko horizontally align karta hai.
+    - **vertical-align:** Inline-level elements aur table cells ko vertically align karta hai.
+
+    Simple words mein, `text-align` text ki left, right ya center positioning control karta hai, jabki `vertical-align` inline elements ki vertical positioning control karta hai.
+
+    ### **1. text-align**
+
+    Iska use text ko horizontal direction mein align karne ke liye hota hai.
+
+    ```
+    .heading {
+    text-align: center;
+    }
+    ```
+
+    Important values:
+
+    | Value     | Meaning                             |
+    | --------- | ----------------------------------- |
+    | `left`    | Left alignment                      |
+    | `right`   | Right alignment                     |
+    | `center`  | Center alignment                    |
+    | `justify` | Text dono edges ke according spread |
+    | `start`   | Text direction ke starting side     |
+    | `end`     | Text direction ke ending side       |
+
+    **text-align examples**
+
+    left
+
+    Hello CSS World!
+
+    center
+
+    Hello CSS World!
+
+    right
+
+    Hello CSS World!
+
+    ### **2. vertical-align**
+
+    Iska use inline, inline-block aur table-cell elements ki vertical alignment control karne ke liye hota hai.
+
+    ```
+    img {
+    vertical-align: middle;
+    }
+    ```
+
+    Important values:
+
+    | Value         | Meaning                                               |
+    | ------------- | ----------------------------------------------------- |
+    | `baseline`    | Text baseline ke according                            |
+    | `top`         | Line box ke top ke according                          |
+    | `middle`      | Parent baseline aur x-height ke midpoint ke according |
+    | `bottom`      | Line box ke bottom ke according                       |
+    | `text-top`    | Parent font ke top ke according                       |
+    | `text-bottom` | Parent font ke bottom ke according                    |
+    | `sub`         | Subscript position                                    |
+    | `super`       | Superscript position                                  |
+
+    ### **3. Practical Example: Image aur Text Alignment**
+
+    Suppose text ke saath icon ya image display karna hai.
+
+    ```
+    <p>
+    Welcome
+    <img src="icon.png" alt="icon" />
+    </p>
+    ```
+
+    ```
+    img {
+    width: 20px;
+    vertical-align: middle;
+    }
+    ```
+
+    Isse inline image text ke saath vertically align hogi.
+
+    **Visual example**
+
+    **Welcome to our website**
+
+    Icon and text aligned vertically.
+
+    ### **4. Important Interview Point**
+
+    **Can we use vertical-align to center a div vertically?**
+
+    Normally, no. `vertical-align` is not a general-purpose vertical centering property for block-level divs.
+
+    Div ko vertically center karne ke liye Flexbox ya Grid use karte hain.
+
+    ```
+    .parent {
+    display: flex;
+    align-items: center;
+    }
+    ```
+
+    ### **5. Quick Comparison**
+
+    | Feature       | text-align                   | vertical-align                     |
+    | ------------- | ---------------------------- | ---------------------------------- |
+    | Direction     | Horizontal text alignment    | Vertical alignment                 |
+    | Used for      | Inline content inside block  | Inline-level elements, table cells |
+    | Common values | left, right, center, justify | top, middle, baseline, bottom      |
+    | Example       | Center heading               | Align icon with text               |
+
+    ## **🎯 English Interview Answer**
+
+    "Text-align is used to align text horizontally, such as left, right, center, or justify. Vertical-align is used to align inline-level elements or table cell content vertically. For example, we can use vertical-align middle to align an icon with text. However, for vertically centering a div, I prefer Flexbox or CSS Grid."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of text-align?**
+
+    `start` (typically left in left-to-right languages).
+
+    **2. What is the default value of vertical-align?**
+
+    `baseline`.
+
+    **3. Can vertical-align center a div?**
+
+    Not generally. It works on inline-level elements and table cells, not as a general block-centering method.
+
+    **4. What is the difference between vertical-align: middle and align-items: center?**
+
+    - `vertical-align: middle` aligns inline-level elements relative to the parent baseline and x-height.
+    - `align-items: center` aligns flex or grid items along the cross axis.
+
+    **5. How do you center text horizontally and vertically inside a div?**
+
+    ```
+    .box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    }
+    ```
+
+    ### **⭐ One-line memory trick**
+
+    **text-align = Horizontal Text Alignment | vertical-align = Inline/Table Cell Vertical Alignment.**
+
+
+
 92. Z-index kya hai?
 93. Stacking context kya hai?
 94. Overflow kya hai?
