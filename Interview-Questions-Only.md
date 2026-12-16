@@ -12029,6 +12029,163 @@ Browser automatically validation kar dega.
 
 
 90. Line-height kya hai?
+
+    ## **Hinglish Explanation**
+
+    `line-height` CSS ki typography property hai. Iska use **text ki lines ke beech vertical spacing aur line box ki height control** karne ke liye hota hai.
+
+    Simple words mein, paragraph ki ek line aur next line ke beech kitni vertical space hogi, ye `line-height` control karta hai.
+
+    ### **1. Basic Example**
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 1.5;
+    }
+    ```
+
+    Calculation:
+
+    - Font size = 16px
+    - Line height = 1.5
+    - Actual line-height = 16 × 1.5 = 24px
+
+    Matlab har line ka line box 24px height ka hoga.
+
+    ### **2. line-height ki different values**
+
+    **line-height: 1**
+
+    CSS controls the spacing between lines of text.\
+    &#x20;   Good spacing improves readability.
+
+    **line-height: 1.5**
+
+    CSS controls the spacing between lines of text.\
+    &#x20;   Good spacing improves readability.
+
+    **line-height: 2**
+
+    CSS controls the spacing between lines of text.\
+    &#x20;   Good spacing improves readability.
+
+    Illustrative comparison of compact, normal and spacious line spacing.
+
+    ### **3. line-height ki different units**
+
+    **A. Unitless value (Recommended)**
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 1.5;
+    }
+    ```
+
+    Calculation: 16 × 1.5 = 24px.
+
+    **B. Pixel value**
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 24px;
+    }
+    ```
+
+    Fixed line-height of 24px.
+
+    **C. Percentage value**
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 150%;
+    }
+    ```
+
+    Calculation: 16 × 150% = 24px.
+
+    **D. em value**
+
+    ```
+    p {
+    font-size: 16px;
+    line-height: 1.5em;
+    }
+    ```
+
+    Computed line-height = 24px.
+
+    ### **4. Practical Example**
+
+    Real-world website mein readable paragraph ke liye:
+
+    ```
+    body {
+    font-family: Arial, sans-serif;
+    }
+
+    h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    }
+
+    p {
+    font-size: 16px;
+    line-height: 1.6;
+    }
+    ```
+
+    Generally:
+
+    - Headings: `1.1 – 1.3`
+    - Paragraphs: `1.4 – 1.7`
+
+    Ye starting guidelines hain, fixed rules nahi.
+
+    ### **5. line-height vs margin**
+
+    | line-height                                   | margin                                            |
+    | --------------------------------------------- | ------------------------------------------------- |
+    | Text line box ki height control karta hai     | Elements ke outside spacing control karta hai     |
+    | Lines ke vertical spacing ko affect karta hai | Paragraphs ya elements ke beech distance deta hai |
+    | Typography readability ke liye useful         | Layout spacing ke liye useful                     |
+
+    ## **🎯 English Interview Answer**
+
+    "Line-height is a CSS property used to control the height of a line box and the vertical spacing between lines of text. For example, if the font size is 16 pixels and the line-height is 1.5, the line box height becomes 24 pixels. It helps improve text readability, especially in paragraphs."
+
+    ### **Interview Follow-up**
+
+    **1. What is the default value of line-height?**
+
+    `normal`. Its computed value depends on the font and browser.
+
+    **2. Which line-height unit is recommended?**
+
+    Unitless values like `1.5` are commonly recommended because they scale with the element's font size.
+
+    **3. Difference between line-height and letter-spacing?**
+
+    - `line-height`: Controls vertical line spacing.
+    - `letter-spacing`: Controls horizontal character spacing.
+
+    **4. Can line-height be negative?**
+
+    No. Negative line-height values are invalid.
+
+    **5. What happens if line-height is 1?**
+
+    The line box height equals the font size. Text may look crowded depending on the font.
+
+    ### **⭐ One-line memory trick**
+
+    **line-height = Text ki line box height | 16px × 1.5 = 24px.**
+
+
+
 91. text-align vs vertical-align?
 92. Z-index kya hai?
 93. Stacking context kya hai?
